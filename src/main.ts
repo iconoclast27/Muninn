@@ -87,6 +87,17 @@ export default class MuninnPlugin extends Plugin {
             laneReindexer(this.lane),
             this.settings.semanticBand,   // T58 A3: null = band DISABLED (opt-out)
             this.settings.traceVerbosity, // ADR-02: [Muninn lanes] trace flag, default off
+            // ADR-03: live facts for the answer-time staleness compare (site A). The stats
+            // come from Obsidian's own file object (FileStats: ctime/mtime/size —
+            // docs/research/raw/obsidian.d.ts:4476); getAbstractFileByPath is the accessor
+            // already used at main.ts:383.
+            (path: string) => {
+                const f = this.app.vault.getAbstractFileByPath(path);
+                if (!f) return null;
+                const stat = (f as { stat?: { mtime: number; size: number } }).stat;
+                if (!stat) return null;
+                return { mtime: stat.mtime, size: stat.size };
+            },
         );
 
         // Plugin 2 skill harness has moved to Huginn. Muninn exposes the

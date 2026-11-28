@@ -36,7 +36,7 @@ function check(name: string, cond: boolean, detail?: string): void {
 }
 
 function fakeHit(): Hit {
-    return { path: 'notes/a.md', ord: 0, bs: 0, be: 5, title: 'A', text: 'alpha' };
+    return { path: 'notes/a.md', ord: 0, bs: 0, be: 5, title: 'A', text: 'alpha', stale: null };
 }
 
 function fakeStore(): Store {

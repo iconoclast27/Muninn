@@ -7,7 +7,7 @@
 // Every method returns `null + reason` on failure rather than throwing.
 // =============================================================================
 
-import type { Store, SearchResult, EmbeddingRecord } from './store/store.ts';
+import type { Store, SearchResult, EmbeddingRecord, FileWatermark } from './store/store.ts';
 import { renderEmbedInput, embedVh } from './chunker/render.ts';
 import type { IntakeLane } from './intake/lane.ts';
 import type { ReindexProgress as LaneReindexProgress, ReindexResult as LaneReindexResult } from './intake/lane.ts';
@@ -23,6 +23,7 @@ export interface Hit {
     be: number;
     title: string;
     text: string;
+    stale: boolean | null;
 }
 
 export interface TextSearchResult {
@@ -149,7 +150,24 @@ function toHit(r: SearchResult): Hit {
         be: r.be,
         title: r.title,
         text: r.text,
+        stale: null,
     };
+}
+
+// ADR-03 (2026-11-28): size+mtime ONLY (content_hash stays the lane's repair authority —
+// re-reading bytes at answer time is not worth paying). The direction is conservative:
+// a touch-without-edit OVER-flags; an edit seen by no scan can never UNDER-flag past the
+// repair path. null = not determined (no live wiring, or the path was never ingested).
+function withStale(
+    h: Hit,
+    wm: FileWatermark | undefined,
+    fileMeta: ((path: string) => { mtime: number; size: number } | null) | undefined,
+): Hit {
+    if (!fileMeta) return { ...h, stale: null };
+    if (wm === undefined) return { ...h, stale: null };
+    const live = fileMeta(h.path);
+    if (!live) return { ...h, stale: true };
+    return { ...h, stale: live.mtime !== wm.mtime || live.size !== wm.size };
 }
 
 // ---------------------------------------------------------------------------
@@ -181,6 +199,9 @@ export function createMuninnApi(
     semanticBand: number | null = null,
     // ADR-02 (2026-11-27): verbose lane trace flag; callers that pass nothing stay inert.
     traceOn: boolean = false,
+    // ADR-03 (2026-11-28), Dan's ruling "So we can indeed go with A.": the LIVE half for
+    // the answer-time staleness compare. Absent = the door reports stale:null (not a guess).
+    fileMeta?: (path: string) => { mtime: number; size: number } | null,
 ): MuninnApi {
     return {
         searchText(query: string): TextSearchResult | null {
@@ -198,9 +219,9 @@ export function createMuninnApi(
                 return fail('sub-floor query');
             }
             if (q.length === 2) {
-                return { hits: store.searchScan(q).map(toHit), mode: 'scan' };
+                return { hits: store.searchScan(q).map(toHit).map((h: Hit) => withStale(h, store.getFile(h.path), fileMeta)), mode: 'scan' };
             }
-            return { hits: store.searchText(q).map(toHit), mode: 'bm25' };
+            return { hits: store.searchText(q).map(toHit).map((h: Hit) => withStale(h, store.getFile(h.path), fileMeta)), mode: 'bm25' };
         },
 
         async searchSemantic(text: string): Promise<SemanticSearchResult | null> {
@@ -243,7 +264,7 @@ export function createMuninnApi(
                 laneTrace(`semantic answered top=${answer.topScore} hits=${answer.hits.length} ` +
                     `tie=${answer.tie === null ? '-' : `${answer.tie.atScore}|${answer.tie.returnedAtScore}`}`);
             }
-            return { hits: answer.hits.map(toHit), tie: answer.tie };
+            return { hits: answer.hits.map(toHit).map((h: Hit) => withStale(h, store.getFile(h.path), fileMeta)), tie: answer.tie };
         },
 
         relatedChunks(path: string, k: number): { neighbors: ChunkRef[] } | null {

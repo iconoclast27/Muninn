@@ -28,7 +28,7 @@ function check(name: string, cond: boolean, detail?: string): void {
 }
 
 function fakeHit(path: string, ord: number): Hit {
-    return { path, ord, bs: 0, be: 1, title: 'T', text: 'text' };
+    return { path, ord, bs: 0, be: 1, title: 'T', text: 'text', stale: null };
 }
 
 function main(): void {

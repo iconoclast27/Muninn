@@ -197,6 +197,39 @@ async function main(): Promise<void> {
         doorKeys.length === 6 && doorKeys.includes('listNotes'),
         JSON.stringify(doorKeys));
 
+    // ---------- F1-F3 — adr-03 freshness (RED-first: `stale` is absent at the committed door) ----------
+    const metaLive = new Map<string, { mtime: number; size: number }>();
+    files.forEach((fv, p) => {
+        const wm = store.getFile(p);
+        if (wm === undefined) return;
+        metaLive.set(p, { mtime: wm.mtime + 1000, size: wm.size });
+    });
+    const apiFresh: MuninnApi = createMuninnApi(store, new FakeEmbedClient(), laneReindexer(lane), null, false,
+        (p: string): { mtime: number; size: number } | null => (metaLive.get(p) ?? null));
+    const f1 = await apiFresh.searchSemantic('operations registry');
+    const f1hits = f1 === null ? [] : f1.hits;
+    check('F1 drift rides: every hit of the drifted wiring answers stale:true',
+        f1hits.length > 0 && f1hits.every((h) => h.stale === true),
+        JSON.stringify(f1hits.map((h) => h.stale)));
+    const apiNoMeta: MuninnApi = createMuninnApi(store, new FakeEmbedClient(), laneReindexer(lane));
+    const f2 = await apiNoMeta.searchSemantic('operations registry');
+    const f2hits = f2 === null ? [] : f2.hits;
+    check('F2 unwired live half is not a guess: every hit answers stale:null',
+        f2hits.length > 0 && f2hits.every((h) => h.stale === null),
+        JSON.stringify(f2hits.map((h) => h.stale)));
+    const exact = new Map<string, { mtime: number; size: number }>();
+    files.forEach((fv, p) => {
+        const wm = store.getFile(p);
+        if (wm !== undefined) exact.set(p, { mtime: wm.mtime, size: wm.size });
+    });
+    const apiExact: MuninnApi = createMuninnApi(store, new FakeEmbedClient(), laneReindexer(lane), null, false,
+        (p: string): { mtime: number; size: number } | null => (exact.get(p) ?? null));
+    const f3 = await apiExact.searchSemantic('operations registry');
+    const f3hits = f3 === null ? [] : f3.hits;
+    check('F3 verified-equal answers false: no drift claimed against the exact wiring',
+        f3hits.length > 0 && f3hits.every((h) => h.stale === false),
+        JSON.stringify(f3hits.map((h) => h.stale)));
+
     console.log(failures === 0
         ? '[F30] VERDICT: GREEN'
         : `[F30] VERDICT: RED — ${failures} failure(s)`);
