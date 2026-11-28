@@ -566,3 +566,52 @@ Measured receipts, both repos, 2026-11-26:
   clause) are OPEN with law; implementation awaits per-leg acts — no pins authored against
   undecided faces (M-f32/M-f33 disposition, the `[STALE]` wording's final form at the model
   surface, the crawl verb's shape). Release line still empty; step 7's merged smoke still held.
+
+## 15. Amendment 2026-11-28 (delegated sweep 4 lands — freshness door + web carve-out code; measured receipts)
+
+- **Dan's act (verbatim, 2026-11-28):** "OK, there have been problems with your (Coder's) work that
+  tasked Inkling, and now there is a problem with how Inkling performed the work. Do you think tighter
+  tasking with less room for discretion will help? Don't decrease it to none, or we'll lose efficiency.
+  But at least tell Inkling why that repin was unacceptable and give it the same chance to improve that
+  I gave you. Can you please fix Inkling's work and when you do the next tasking explain the extra work
+  it caused. After you're through fixing, reviewing and landing the work, please signal you're ready
+  for tasking." — authorizes the fix + landing batch; commit words ride this act.
+- **Landing (measured):** carriers `Inkling Tasks 2026-11-28T1806Z` both roots — Muninn P-M3a..f (adr-03
+  site A: `Hit.stale` member, `fileMeta` factory option, `withStale` size+mtime helper, three answer taps,
+  `main.ts` Obsidian-stats wiring, F1-F3 rows) and Huginn P-H4a..c + P-H5a..g (mirror conform, `[STALE]`
+  render + label shift, web surface union, `web__search`/`web__readUrl` verbs, `webEnabled` knob +
+  sanitize + toggle row, honest executors (`requestUrl` feature-detected cast — the carrier's named
+  allowance), `webClassFromManifest` default referent at `turn.ts`, V6c rode H-f45). Inkling never
+  committed; pins applied against tree state anchored at `c2cee16`/`8cb9aae` (HEAD docs-moves above
+  verified src-clean).
+- **Inkling's off-pin repin adjudicated at the landing:** Muninn `f22/f23/f24` `fakeHit` literals gained
+  `stale: null` — NOT a carrier pin; necessity measured (the required `Hit.stale` member breaks the mock
+  literals under `typecheck`; the carrier authored no conform pins), adjudicated lawful necessity,
+  recorded in the commit message. Why refused as free discretion: authority edits ONLY pinned strings;
+  an off-law edit is a claim until Coder re-measures, and cost Coder a whole unplanned detective pass.
+  Feedback law for the NEXT carrier (Inkling's improvement chance, Dan's act): discretion ships as
+  NAMED allowances (typing casts, indentation re-measure — the P-M3c/P-M3d/P-H5e pattern), never as
+  unnamed reach; every Inkling edit gets a report row naming file + why; a needed conform outside the
+  pins is REPORTED (`conform-needed: <file>:<reason>`), the conform pin then authored by Coder or
+  explicitly allowed in-sweep. Law line rides the central memory shelf (dated, executor's own).
+- **Defects found at review, fixed at the landing (measured):** M-f30 F1 pin bug — carrier authored an
+  alternating exact/drift live wiring (`walked % 2`) against an all-true expectation; measured
+  `[true,false,true,true,false,true,false]`, F1 can never green as authored — F1 wiring re-authored
+  all-drift (the row's named meaning, "drift rides", holds by construction). H-f42 V4/V6/V8 and H-f43
+  V1/V6 reds (V4 ungated name-list lacks the `web__` pair; V6 honest-label verbatim pinned the OLD
+  sentence; V8 surface partition fits `'web'` nowhere; f43 `wellFormedArgs` sample has no `url` slot,
+  V1 detail names `web__readUrl`) — carriers' Boundary claims refuted by measurement; re-anchor rows
+  authored at the landing with their justifications (fixture comments name the dated re-anchor).
+- **Verdicts measured at the landing:** Muninn `typecheck` exit 0 AND `npm run fixtures` 29 × GREEN exit
+  0; Huginn `typecheck` exit 0 AND 18 × GREEN exit 0; chain strings unchanged at `package.json:11` both
+  roots; binding order honored (Muninn door commit precedes Huginn mirror commit). `lane.ts` untouched;
+  `main.js`, `opencode.jsonc` never staged.
+- **Remote unchanged, measured:** `git ls-remote` HEAD — Muninn `b4ac80b…`, Huginn `c52ea7f…` (the docs
+  pair pushed earlier under Dan's word); this landing is local, push awaits its own word.
+- **Carriers mined (receipts = this line + the commit messages) and DELETED:** both
+  `docs/AGENTS/Inkling Tasks 2026-11-28T1806Z.md`.
+- **Gates after this amendment:** S1 (web family) and S2 (freshness) code legs CLOSED by the landing;
+  unchanged gates: rebuild legs await per-leg acts (Design Report §8/§10); M-f32/M-f33 epoch disposition
+  awaits its word; `listNotes` `NotesRow` flag face stays OPEN (adr-03 §4); release line still empty,
+  step 7's merged smoke still held. Ready for the next tasking batch (opens with the Inkling feedback
+  block, this amendment's face).
