@@ -815,3 +815,21 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
   empty, pre-restart-record branch stays alive until the smoke passes); rebuild legs landed (f42–f47,
   chains 30/19 green); open by ruling: listing-verb face awaiting its word, adr-05 clause wording
   (executor's draft), real-Obsidian face (H10), H9 rendering observables at smoke.
+
+## 24. Amendment 2026-11-29 (release-line face — the `versions.json` pre-restart ledgers; disposition RULED; Coder sweep 5 closes)
+
+- **Face (measured, opened on Dan's observation: "versions is holding the stale old repository history"):**
+  measurement true — `git log -- versions.json` in each repo returns exactly one hit, the BIRTH commit
+  (`c000770` Huginn / `9595584` Muninn); the ledgers carry the PRE-RESTART chains — Huginn `0.1.0-test.1…22`
+  (22 rows), Muninn `0.2.0-test.1…17` (17 rows, `grep -c` measured); manifest labels (`0.1.0-test.22` /
+  `0.2.0-test.17`) chase the same old numbering; `git ls-remote --tags | wc -l` = `0`, `0` (zero tags,
+  zero releases both graphs) — NONE of the 39 rows has a counterpart release in the new graph.
+- **Disposition RULED (Dan, verbatim):** "Rewrite at first release act clarifying that it should be a new
+  first test release.  Retire the old-world numbers in the ledger." → NO act this pass (release line stays
+  empty until step 7's merged smoke — gate law untouched); the disposition rides to the FIRST release act:
+  the manifest-version act (ritual step 1) rewrites `versions.json` to the NEW world — the ledger STARTS at
+  the new first test release, the 39 pre-restart rows are retired (not carried, not amended); manifest +
+  package labels re-anchored in the same act. The old numbers stop being authority.
+- **Conform:** dated pointer line added at the `versions.json` face of `docs/Release Ritual -- Walkthrough.md`
+  (names this section, restates nothing); Huginn's `docs/Release Ritual -- Pointer.md` already carries the
+  retirement direction (conform 2026-11-26) — no new Huginn rows (pointer law), Muninn docs commit only.

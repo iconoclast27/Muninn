@@ -24,6 +24,11 @@ modified: 2026-10-26T17:58:14+00:00
 > fresh from this walkthrough's doctrine; the first post-restart release act is separately gated (no release
 without the merged smoke passing).
 
+> **Conform 2026-11-29 (Restart Ledger §24 — release-line face ruled):** the tracked `versions.json` ledgers
+> still carry the pre-restart rows (measured: 22 Huginn / 17 Muninn, untouched since the birth commits) — that
+> ledger territory is dispositioned at the FIRST release act, where the ledger is rewritten to the new lineage,
+> not amended. Pointer only: the ruling and receipts live at Restart Ledger §24.
+
 ## Why a ritual exists at all
 
 Nothing downstream ever looks at my laptop. BRAT and Obsidian look at a **GitHub release** — a page on the internet with files attached to it. So "it works when I run it here" is worth exactly nothing. The only thing that counts is what's attached to a release on GitHub.
