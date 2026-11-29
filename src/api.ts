@@ -48,6 +48,14 @@ export interface TieDisclosure {
 export interface SemanticSearchResult {
     hits: Hit[];
     tie: TieDisclosure | null;
+    // adr-07 (2026-11-29, Dan "1. B"): cap-bite disclosure riding the answer, beside
+    // `tie` (the ranking already discloses the cut inside a tie block — same honest-label
+    // family). True exactly when the cap select came back FULL: the answer rode the
+    // deterministic (path, ord) 10 000 window (adr-37's ORDER BY law) and rows past it,
+    // if any, never scored. A mark of a POSSIBLE bite: exact counts, no beyond-window
+    // existence claim. NOT an adr-06 expansion: honesty on an existing answer, no
+    // method, no selector, no verb family (six methods intact).
+    capBite: boolean;
 }
 
 export interface ChunkRef {
@@ -96,6 +104,10 @@ export interface NotesRow {
     header: string;     // heading chain ('' when there is none)
     mtime: number;
     tags: string[];
+    // adr-04 (2026-11-29, Dan "Face 1, flag it."): answer-time drift flag over the
+    // same watermark compare as Hit.stale — null when the live half is absent (not a
+    // guess). adr-01 contract territory: a conform, the mirror rides Huginn muninn-api.ts.
+    stale: boolean | null;
 }
 
 export interface ListNotesResult {
@@ -168,6 +180,23 @@ function withStale(
     const live = fileMeta(h.path);
     if (!live) return { ...h, stale: true };
     return { ...h, stale: live.mtime !== wm.mtime || live.size !== wm.size };
+}
+
+// adr-04 §1 (2026-11-29, Dan "Face 1, flag it."): the same answer-time compare,
+// row side. Twin choice, disclosed: widening withStale's parameter would entangle
+// the Hit return type; three lines keep both honest. Verdicts identical in kind:
+// absent live half ⇒ null (not a guess); no live stats for the path ⇒ true (over-flag,
+// never under-flag, adr-03 §3 rides); equal stats ⇒ false.
+function withRowStale(
+    row: NotesRow,
+    wm: FileWatermark | undefined,
+    fileMeta: ((path: string) => { mtime: number; size: number } | null) | undefined,
+): NotesRow {
+    if (!fileMeta) return { ...row, stale: null };
+    if (wm === undefined) return { ...row, stale: null };
+    const live = fileMeta(row.path);
+    if (!live) return { ...row, stale: true };
+    return { ...row, stale: live.mtime !== wm.mtime || live.size !== wm.size };
 }
 
 // ---------------------------------------------------------------------------
@@ -262,9 +291,10 @@ export function createMuninnApi(
             }
             if (traceOn) {
                 laneTrace(`semantic answered top=${answer.topScore} hits=${answer.hits.length} ` +
-                    `tie=${answer.tie === null ? '-' : `${answer.tie.atScore}|${answer.tie.returnedAtScore}`}`);
+                    `tie=${answer.tie === null ? '-' : `${answer.tie.atScore}|${answer.tie.returnedAtScore}`}` +
+                    ` cap=${answer.capBite ? 'full-select' : '-'}`); // conform 2026-11-29 (adr-07): the bite mark traces too
             }
-            return { hits: answer.hits.map(toHit).map((h: Hit) => withStale(h, store.getFile(h.path), fileMeta)), tie: answer.tie };
+            return { hits: answer.hits.map(toHit).map((h: Hit) => withStale(h, store.getFile(h.path), fileMeta)), tie: answer.tie, capBite: answer.capBite }; // conform 2026-11-29 (adr-07): the bite mark rides the answer face
         },
 
         relatedChunks(path: string, k: number): { neighbors: ChunkRef[] } | null {
@@ -495,6 +525,7 @@ export function createMuninnApi(
                             header: matchedHeaders.get(row.path) as string,
                             mtime: row.mtime,
                             tags: row.tags,
+                            stale: null,
                         };
                     });
                 // The truth: the whole matching set, counted before any cap —
@@ -507,7 +538,10 @@ export function createMuninnApi(
                 }
                 const end = limit === undefined ? total : offset + limit;
                 return {
-                    notes: rows.slice(offset, Math.max(offset, end)),
+                    // adr-04 §2: stamp AFTER slice — stats read per shown row, not per
+                    // whole set (disclosed choice; same verdicts for every shown row).
+                    notes: rows.slice(offset, Math.max(offset, end)).map(
+                        (row): NotesRow => withRowStale(row, store.getFile(row.path), fileMeta)),
                     total,
                     mode,
                 };
@@ -562,6 +596,7 @@ export function createMuninnApi(
                     header: h.title,
                     mtime: row.mtime,
                     tags: row.tags,
+                    stale: null,
                 });
                 if (notes.length >= want) {
                     break;
@@ -570,7 +605,7 @@ export function createMuninnApi(
             if (traceOn) {
                 laneTrace(`list answered mode=semantic rows=${notes.length}`);
             }
-            return { notes, mode: 'semantic' };
+            return { notes: notes.map((row) => withRowStale(row, store.getFile(row.path), fileMeta)), mode: 'semantic' };
         },
 
         // T58 (2026-11-26), Dan's ruling: manual reindex = FULL re-embed. The
@@ -638,7 +673,7 @@ function rankSemanticCandidates(
     store: Store,
     qv: Float32Array,
     k: number,
-): { hits: SearchResult[]; tie: TieDisclosure | null; topScore: number | null } {
+): { hits: SearchResult[]; tie: TieDisclosure | null; topScore: number | null; capBite: boolean } {
     const candidates = store.query<[string, string, number, number, number, string, string, Uint8Array, number]>(
         // T58 A1 (2026-11-26): the join gets a deterministic ORDER BY BEFORE
         // the hard LIMIT — the cap selects rows before any scoring happens,
@@ -699,6 +734,9 @@ function rankSemanticCandidates(
         hits: hits.map((s) => s[0]),
         tie,
         topScore: scored.length > 0 ? scored[0][1] : null,
+        // adr-07 (2026-11-29, Dan "1. B"): full select = the window may have bitten;
+        // rows past it never scored. Below-cap selects are exact and unmarked.
+        capBite: candidates.length >= SEMANTIC_SEARCH_HARD_CAP,
     };
 }
 
@@ -758,6 +796,7 @@ function listNoteRows(store: Store, pathEq: string | null): NotesRow[] {
             header: String(r[2]),
             mtime: Number(r[1]),
             tags: parseTagsColumn(r[3]),
+            stale: null,
         };
     });
 }

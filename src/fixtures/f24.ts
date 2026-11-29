@@ -77,7 +77,7 @@ function fakeApi(opts: {
                 return null;
             }
             return {
-                notes: [{ path: 'notes/a.md', filename: 'a.md', header: 'A', mtime: 1, tags: ['ml'] } as NotesRow],
+                notes: [{ path: 'notes/a.md', filename: 'a.md', header: 'A', mtime: 1, tags: ['ml'], stale: null } as NotesRow], // conform 2026-11-29 (adr-04): required flag, mock answers not-wired
                 total: 1,
                 mode: 'tag',
             };
@@ -122,10 +122,10 @@ async function main(): Promise<void> {
     check('P5 TextSearchResult has mode', t !== null && (t.mode === 'bm25' || t.mode === 'scan'));
 
     // P2/P6
-    const s = await fakeApi({ semanticResult: { hits: [fakeHit()], tie: null } }).searchSemantic('intro');
+    const s = await fakeApi({ semanticResult: { hits: [fakeHit()], tie: null, capBite: false } }).searchSemantic('intro'); // conform 2026-11-29 (adr-07): required flag, mock below cap
     check('P2 searchSemantic accepts string', s !== null);
-    check('P6 SemanticSearchResult has only hits',
-        s !== null && Array.isArray(s.hits) && !('mode' in s),
+    check('P6 SemanticSearchResult has hits, no mode, the bite mark (re-anchored 2026-11-29, adr-07 conform)',
+        s !== null && Array.isArray(s.hits) && !('mode' in s) && s.capBite === false,
         JSON.stringify(s));
 
     // P2/P7
@@ -180,13 +180,14 @@ async function main(): Promise<void> {
     check('P11 listNotes answer carries notes/total/mode',
         ln !== null && Array.isArray(ln.notes) && typeof ln.total === 'number' &&
         (ln.mode === 'tag' || ln.mode === 'bm25' || ln.mode === 'scan' || ln.mode === 'semantic'));
-    check('P11 listNotes row is path/filename/header/mtime/tags, no title',
+    check('P11 listNotes row is path/filename/header/mtime/tags/stale, no title (re-anchored 2026-11-29, adr-04 conform)',
         lnRow !== undefined
             && typeof lnRow.path === 'string'
             && typeof lnRow.filename === 'string' && lnRow.filename.length > 0
             && typeof lnRow.header === 'string'
             && typeof lnRow.mtime === 'number'
             && Array.isArray(lnRow.tags) && lnRow.tags.every((t) => typeof t === 'string')
+            && 'stale' in lnRow && lnRow.stale === null
             && !('title' in lnRow));
 
     console.log(failures === 0

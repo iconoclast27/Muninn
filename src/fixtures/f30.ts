@@ -230,6 +230,28 @@ async function main(): Promise<void> {
         f3hits.length > 0 && f3hits.every((h) => h.stale === false),
         JSON.stringify(f3hits.map((h) => h.stale)));
 
+        // F4-F6 — adr-04 (2026-11-29, Dan "Face 1, flag it."): the flag rides the sixth
+        // door's rows too. RED-FIRST, earned at the committed door: the `stale` KEY is
+        // absent on NotesRow at HEAD (measured api.ts:93-99) — the trio is red now (runtime
+        // verdict lines) and green when the door stamps it. The harness is F1-F3's, the
+        // selector is G1's proven scan lane (truth 4, rows 4): every listed path carries a
+        // watermark, so drifted wiring is true on every row, not-wired null, exact false.
+        const f4 = await apiFresh.listNotes({ scan: 'ops' });
+        const f4rows = f4 === null ? [] : f4.notes;
+        check('F4 flag rides listNotes rows: every scan-lane row answers stale:true',
+            f4rows.length > 0 && f4rows.every((r) => r.stale === true),
+            JSON.stringify(f4rows.map((r) => r.stale)));
+        const f5 = await apiNoMeta.listNotes({ scan: 'ops' });
+        const f5rows = f5 === null ? [] : f5.notes;
+        check('F5 flag on listNotes without the live half is null, never a guess',
+            f5rows.length > 0 && f5rows.every((r) => r.stale === null),
+            JSON.stringify(f5rows.map((r) => r.stale)));
+        const f6 = await apiExact.listNotes({ scan: 'ops' });
+        const f6rows = f6 === null ? [] : f6.notes;
+        check('F6 verified-equal listNotes rows answer false: no drift claimed',
+            f6rows.length > 0 && f6rows.every((r) => r.stale === false),
+            JSON.stringify(f6rows.map((r) => r.stale)));
+
     console.log(failures === 0
         ? '[F30] VERDICT: GREEN'
         : `[F30] VERDICT: RED — ${failures} failure(s)`);

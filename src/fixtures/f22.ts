@@ -96,7 +96,7 @@ async function main(): Promise<void> {
 
     // H2
     const semanticHits = [fakeHit('notes/b.md', 1)];
-    const api2 = fakeApi({ semanticResult: { hits: semanticHits, tie: null } });
+    const api2 = fakeApi({ semanticResult: { hits: semanticHits, tie: null, capBite: false } }); // conform 2026-11-29 (adr-07): required flag, mock store below cap
     const host2 = createSearchHost(api2, fakeOpener().opener);
     const h2 = await host2.searchSemantic('semantic query');
     check('H2 forwards searchSemantic', h2 !== null && h2.hits.length === 1, JSON.stringify(h2));
