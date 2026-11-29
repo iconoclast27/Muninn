@@ -16,9 +16,18 @@ anatomy will be needed again. The design authored from this ground: `../Design R
 | `raw/prototype-runs.json` | Full prototype transcripts (appended per run) | the script |
 | `scripts/prototype-tool-loop.mjs` | Runnable prototype; also a template for the restart's client loop | authored 2026-11-26 |
 
-**Owed, still open (gaps, not findings):** runtime verification of core `search.query` (untyped surface);
-real-vault door cost (embed + FTS) inside a tool round; approval pause inside a live tool loop;
-GPU-class timings; `stream:true` partial accumulation.
+**Owed, still open (gaps, not findings):** runtime verification of core `search.query` (untyped
+surface — R5/H-f47 territory); real-vault door cost (embed + FTS) inside a tool round (the
+:memory: bench is measured; a real-vault face still rides smoke); approval pause inside a live
+tool loop; GPU-class timings (measured AS A FAILURE FACE 2026-11-29: box CUDA contention, routed
+around — still unmeasured numerically).
+
+**Conform 2026-11-29 (S6/S7 research pass landed — receipts `ann-cost-findings.md`,
+`streaming-and-platform-findings.md`):** `stream:true` partial accumulation CLOSED by measurement
+(167 monotonic NDJSON deltas, usable `message.content` accumulation); ANN cost curve measured at
+the committed rank face (plateau ~140 ms/query at the 10 000 cap — the query face is bounded BY
+CONSTRUCTION; the growth faces are seed/memory/cap-bite-disclosure); the R6 platform face closed
+as far as measurable (official-typings split; mobile runtime not measurable from this box).
 
 **Sources fetched this pass (dates measured):** `https://github.com/obsidianmd/obsidian-api/raw/master/obsidian.d.ts`
 (HTTP 200); Tavily one-query pass returning `docs.ollama.com/capabilities/tool-calling`,

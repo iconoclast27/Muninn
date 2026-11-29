@@ -670,3 +670,27 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
   adr-03 dated addendum) + docket R10 three-face conform + this amendment; central Shape Map S2
   row. No code committed here — P-N1/P-S6 code lands at the Inkling pass, next Coder sweep reviews
   and commits (door first).
+
+## 18. Amendment 2026-11-29 (S6/S7 research pass landed; S8 priced — Coder sweep 5 continues)
+
+- **Dan opened S6/S7/S8 ("Work on S6, S7, S8")** — S6/S7 are measurement debt: CPU-only benches
+  run IN this sweep against committed code, receipts tracked at `docs/research/`:
+  `ann-cost-findings.md` (curve 17 ms @1k → ~140 ms @10k → PLATEAU @20k, cap-bounds-by-construction;
+  seed/memory/cap-bite-disclosure are the growth faces; `nomic-embed-text` warm embed 15 ms;
+  `/api/embed` shape `embeddings[[…]]`) and `streaming-and-platform-findings.md`
+  (`stream:true` → 167 monotonic NDJSON deltas, incremental `message.content` usable; GPU-timings
+  face = CUDA-contention FAILURE receipt, per-request `num_gpu:0` CPU route, foreign processes
+  routed around never touched; R6 closed to the official/community typings split, mobile-runtime
+  remainder honestly unmeasurable here).
+- **Research-law note (executor):** the R3 row's old wording ("cost beyond ~10k") measured NARROWER
+  than it read — the query cost is bounded BY CONSTRUCTION by the 10 000 cap; the row's real
+  remainder is the cap-BITE DISCLOSURE face + memory. Findings precede design; disposition (keep +
+  disclosure proposal) is Dan's word owed.
+- **S8 (door expansion, OQ-G) PRICED, NO PINS (gate law: no pins without design word):** options
+  {A frozen door stays (status quo), B named-consumer expansion, C `listNotes` grows selector
+  vocabulary, D new verb family `related`/`anchors` riding existing machinery, E retire-the-door
+  hybrid}. Every NAMED consumer found so far is served by the frozen set; proposal = ratify A,
+  expansion later on demand only, per the consumer-not-named refusal.
+- **Docs landings this amendment:** research pair + scripts pair (tracked receipts) + README gap
+  conform + docket R3/R6/R7 conforms + this amendment; central Shape Map S6/S7/S8 rows. No code
+  pinned (research benches are receipt scripts, not chain, not fixtures).
