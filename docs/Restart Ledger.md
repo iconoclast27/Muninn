@@ -721,3 +721,29 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
   closure claim). The consumer-not-named refusal now reads correctly as governing PROPOSALS.
 - **Docs landings this amendment:** adr-06 addendum + index 06 row + docket R4 + this amendment
   (one Muninn docs commit); no code, no carriers.
+
+## 21. Amendment 2026-11-29 (S6 disclosure RULED — option B; Coder sweep 5)
+
+- **Dan's act (verbatim, numbered reply "1. B")** over the S6 disclosure priced set {A status
+  quo silent, B tie-channel disclosure, C cap raise (refused at the pricing on the measured
+  plateau), D trace-only} (the set as priced in §18) — recorded as **ADR 07 Accepted**: the
+  ranking lane answers carry `capBite: boolean` on `SemanticSearchResult` — true exactly when
+  the cap select came back full (rows past the deterministic window never scored; the mark is
+  of a POSSIBLE bite, honest per adr-37's "a ranking discloses" doctrine). NOT an adr-06
+  expansion (six methods intact — honesty on an existing answer, no capability added). A refused
+  by the choice; D refused-by-record (disclosure rides the answer, not the trace).
+- **Procedure (binding order):** Muninn door leg FIRST — api.ts field+stamp+propagate, **M-f34
+  RED-first** at the new seam (10 001-row fake store answers `capBite: true`; below-cap answers
+  false), chain 29→30, conform f22/f24 literals; THEN the Huginn mirror interface conform
+  (`src/muninn-api.ts`, no H chain edit — no H fixture builds a `SemanticSearchResult` literal,
+  grep measured). Packet P-S6 (Muninn carrier) / P-S7 (Huginn carrier) authored against measured
+  HEAD `c0a80d6` / `ee747fb`.
+- **Sweep-boundary dispositions (Dan's numbered replies, conversational — recorded here so the
+  list survives):** item 2 `TOOL_SKIP_DISCLOSURE` wording act — asked to EXPLAIN, no ruling;
+  item 3 rebuild legs — asked to EXPLAIN, no per-leg act yet; item 4 **push acts deferred to the
+  END of the pass with a reminder owed** (Dan's act, verbatim: "we will at end of your pass,
+  remind me."); item 5 asked what holds the step-7 gate — answered from the record; item 6
+  S4·R2 empirical smoke-task leg — asked to EXPLAIN, no ruling.
+- **Docs landings this amendment:** `adr-07.md` + index row 07 + docket R3 flip (disclosure face
+  RULED; seed/memory remainders stay open-by-ruling) + this amendment (one Muninn docs commit);
+  central Shape Map S6 row conformed. Carriers appended (untracked staging). No code by the Coder.
