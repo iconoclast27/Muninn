@@ -233,8 +233,10 @@ D-18 (R-2)** — exceptions in §11; door-contract rows gated on Muninn's separa
    **before** the surgery: after it, no old-commit measurement is possible anywhere.
 6. **Rebuild, red-first at each new seam** in order: manifest → validator (vault-rooting red here)
    → gate/modal/diff legs re-verified → client wiring → recipes rewritten against real commands.
-7. **Smoke and release:** one merged manual smoke on the new turn anatomy; release ritual rides it,
-   gated as always; new version/tag lineage starts post-restart.
+7. **Smoke and release (gate amended 2026-11-29, §25 — two-tier, see below):** one merged manual smoke
+   on the new turn anatomy; a **test release** (machine-line-gated) PRECEDES and CARRIES the smoke;
+   the smoke-passing gate rides promotion/CHANGELOG, never the smoke's own artifact; new version/tag
+   lineage starts post-restart.
 
 ## 10. Risks (carried from the demolition plan, re-stated against the new doctrine)
 
@@ -833,3 +835,30 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
 - **Conform:** dated pointer line added at the `versions.json` face of `docs/Release Ritual -- Walkthrough.md`
   (names this section, restates nothing); Huginn's `docs/Release Ritual -- Pointer.md` already carries the
   retirement direction (conform 2026-11-26) — no new Huginn rows (pointer law), Muninn docs commit only.
+
+## 25. Amendment 2026-11-29 (gate law CORRECTED — the smoke cannot ride an unreleasable artifact; two-tier release line; Coder sweep 5)
+
+- **Dan's word (verbatim):** "We can't do a manual smoke without a testing release. It's not possible.
+  You keep gating events on impossibilities, you need to reason these things. If it's a manual smoke,
+  it requires a test release to install to test manually. Right?" — the executor answered YES with the
+  reasoning chain (below), the two-tier shape was proposed and ruled in ("Land the revision").
+- **The circle (measured against the ritual):** manual smoke = human observables at the chat surface
+  (schedule H1–H11); the ritual makes the RELEASED asset the thing under test (`docs/Release Ritual
+  -- Walkthrough.md:34` "the thing on GitHub is provably the thing I tested"; `:81` BRAT downloads the
+  assets); so the FIRST installable artifact of the new graph must EXIST BEFORE any smoke — "no release
+  without the merged smoke passing" (Ledger §9 step 7, schedule `:10`, AGENTS.md gate bullet) can never
+  fire for that first artifact: a gate written on an impossibility. Pre-restart rode out exactly here:
+  every historical version was a TEST release (`-test.N`: 22 Huginn / 17 Muninn ledger rows, worked
+  example `0.1.0-test.20`); §24's disposition already names the "new first test release".
+- **Corrected law, two tiers:** ① a **test release** (`X.Y.Z-test.N` version + tag + GitHub release +
+  assets) is gated by the MACHINE line — `npm run typecheck` exit 0 + fixture chain GREEN + committed/
+  pushed tree (the ritual's own discipline; `vo-release` refuses dirty trees / unpushed HEAD) — and is
+  OWED TO the smoke: the smoke installs it. ② the **promotion/CHANGELOG/stable line** is gated by
+  step 7's merged smoke PASSING ON that test release; smoke FAIL = reportable rows → defect legs →
+  next `-test.N` (tags immutable, never force-push — that law stands unchanged). Nothing in the new
+  graph now waits on a first artifact that cannot exist.
+- **Dated amendments landed at:** AGENTS.md (central) gate bullet — rewritten two-tier, AND a measured
+  citation fix: "(Design Report §11)" was off, Design Report runs §1–§10 (`grep '^#'` measured); the
+  release-act law's home is the Walkthrough's sequence; `docs/Combined Testing Schedule.md:8–10`
+  pairing line; `docs/Release Ritual -- Walkthrough.md` dated conform; this §9 step-7 row. This section
+  is the ruling record; every other site is a dated amendment, never a restatement.

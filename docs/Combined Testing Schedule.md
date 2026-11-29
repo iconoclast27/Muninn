@@ -6,8 +6,10 @@ manual smoke on the new turn anatomy, reportable-observable-first; scenario iden
 `M-`/`H-` prefixes (T13 convention).
 
 **The blocks are authored as the rebuild lands its seams** (manifest → validator → gate legs → client
-wiring → recipes — `docs/Design Report.md` §8/§10); the smoke and the release pair land together at
-step 7 (`docs/Restart Ledger.md` §9). No release without the merged smoke passing.
+wiring → recipes — `docs/Design Report.md` §8/§10); the smoke and the **test release** pair land
+together at step 7 (`docs/Restart Ledger.md` §9; gate amended 2026-11-29, Ledger §25: the machine
+line gates a test release that PRECEDES and CARRIES the smoke — install it to smoke it; the
+smoke-passing gate rides promotion/CHANGELOG, never the smoke's own artifact).
 
 ### H1 — Model-facing verb surface (authored 2026-11-27, as the manifest seam landed; runs at the merged smoke)
 

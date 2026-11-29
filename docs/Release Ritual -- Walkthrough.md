@@ -29,6 +29,11 @@ without the merged smoke passing).
 > ledger territory is dispositioned at the FIRST release act, where the ledger is rewritten to the new lineage,
 > not amended. Pointer only: the ruling and receipts live at Restart Ledger §24.
 
+> **Conform 2026-11-29 (Restart Ledger §25 — gate law corrected, two-tier):** the first post-restart release
+> act is a **test release**, gated by the machine line and owed TO the smoke (the smoke installs it); the
+> smoke-passing gate rides promotion/CHANGELOG, not the smoke's own artifact. Pointer only — the ruling lives
+> at §25.
+
 ## Why a ritual exists at all
 
 Nothing downstream ever looks at my laptop. BRAT and Obsidian look at a **GitHub release** — a page on the internet with files attached to it. So "it works when I run it here" is worth exactly nothing. The only thing that counts is what's attached to a release on GitHub.
