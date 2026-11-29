@@ -644,3 +644,29 @@ Measured receipts, both repos, 2026-11-26:
 - **Docs landings this amendment (measured):** Huginn `adr-04.md` + index row; Muninn docket R1 row
   flipped + this amendment; central Shape Map S3/S5 rows updated. No code pinned by this amendment —
   code lands at the Inkling pass, Coder reviews and commits at the next landing.
+
+## 17. Amendment 2026-11-29 (design acts — the three S2 faces ruled; Coder sweep 5 continues)
+
+- **D-21 (Dan, verbatim: "Face 1, flag it.")** over the priced set {A leave unflagged, B flag, C
+  door-only hybrid, D close-with-no-code} — option B, full flag: `NotesRow` gains `stale: boolean
+  null`, the `withRowStale` twin of `withStale` (disclosed choice), stamps at both return surfaces
+  AFTER slice (disclosed choice). Law `docs/decisions/adr-04.md` (Accepted); closes adr-03 §4's
+  stays-open face by the new-ADR-plus-addendum law (addendum in `docs/decisions/index.md`).
+  **D-22 (Dan, verbatim: "Face 2 Keep + canonize.")** over the epoch-leg disposition set {A keep,
+  B freshness-doctrine replace, C demolish, D keep+canonize, E combinations} — D: M-f32/M-f33 stay
+  untouched GREEN, no pin; the epoch contract graduates from the untracked T58 drafts to tracked
+  law, `docs/decisions/adr-05.md`; option B refused-by-record (correctness vs disclosure mismatch,
+  measured). **D-23 (Dan, verbatim: "Face 3 current form ratified.")** — the `[STALE]` marker +
+  label clause at `surface.ts:212/216` are FINAL; no wording act owed; zero edits.
+- **Carriers prepared (throughput law):** NEW Muninn-root carrier `docs/AGENTS/Inkling
+Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps, f24 mock
+  conform ×2, f30 RED-first trio F4–F6). Huginn-root carrier `docs/AGENTS/Inkling Tasks 2026-11-29
+  T0918Z.md` gains packet **P-S6** (mirror `ListNotesRow.stale` only, measured zero fixture mocks of
+  listNotes rows Huginn-side) — boundary now THREE packets P-S3/P-S5/P-S6, same expectations (typecheck
+  exit 0 + 19 × GREEN). Binding order door-commit-before-mirror-commit enforced by Coder at landing.
+- **Index repair (measured drift, disposed):** `docs/decisions/index.md` row 02 was unterminated
+  (line break before "a chain-edit word", stray tail on row 03) — table conformed, rows 04/05 added.
+- **Docs landings this amendment:** Muninn `adr-04.md` + `adr-05.md` + index (repair + two rows +
+  adr-03 dated addendum) + docket R10 three-face conform + this amendment; central Shape Map S2
+  row. No code committed here — P-N1/P-S6 code lands at the Inkling pass, next Coder sweep reviews
+  and commits (door first).
