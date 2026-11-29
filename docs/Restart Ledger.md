@@ -707,3 +707,17 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
   nothing. Docket R4 flipped CLOSED (no reopening — future need = new contract act). Index row 06.
 - **Docs landings this amendment:** `adr-06.md` + index + docket R4 flip + this amendment; central
   Shape Map S8 row + update log. Muninn docs commit stands at this amendment.
+
+## 20. Amendment 2026-11-29 (ADR 06 READING CORRECTED — frozen NOW, face stays OPEN)
+
+- **Dan's amendment act (verbatim): "Hold on, you missols that choice. I meant the door stays
+  frozen for now, with no consumer. Not that the question is closed forever."** — the acceptance
+  of option A stands (frozen while no consumer is named); the executor's CLOSURE claim in §19/ADR
+  06 was a misreading, superseded the same day. Corrected per canon law: ADR 06 never edited —
+  **dated addendum** there (closure clause marked SUPERSEDED); index row amended; **docket R4
+  re-flipped OPEN-BY-RULING** (was wrongly recorded CLOSED — the open-by-ruling, not oversight,
+  shape is what the amendment restores); Shape Map S8 row conformed. Unaffected by the amendment:
+  the frozen-contract law itself, and F's refusal (rides the standing second-source law, not the
+  closure claim). The consumer-not-named refusal now reads correctly as governing PROPOSALS.
+- **Docs landings this amendment:** adr-06 addendum + index 06 row + docket R4 + this amendment
+  (one Muninn docs commit); no code, no carriers.

@@ -33,3 +33,19 @@ cap-bite DISCLOSURE choice was a separate priced set and stays owed.)
   as open territory — a future named-consumer need arrives as a NEW contract act, never as a
   docket reopening.
 - Smoke/schedule untouched: no schedule row owed for a no-op ratification.
+
+## Dated addendum 2026-11-29 (correction of the executor's reading, Dan's amendment act verbatim)
+
+Dan, verbatim: "Hold on, you missot that choice. I meant the door stays frozen for now, with no
+consumer. Not that the question is closed forever." — the acceptance stands (option A: the door
+stays frozen while no consumer is named); what is corrected is the CLOSURE claim: this act does
+**not** close the expansion question forever. Disposition after the amendment:
+
+1. The door contract stays FROZEN (adr-01's shape) until a consumer is named — the standing
+   contract law above is unchanged.
+2. The expansion face stays **OPEN by ruling** (open-by-ruling, not oversight): a future named
+   consumer may open a contract act, binding order door → mirror → loop as always. The
+   "no docket reopening" clause above (§1.2/§2) is SUPERSEDED by this addendum; it stays in the
+   text as the record of the earlier reading.
+3. Procedure F (retire-the-door) stays refused outright — that refusal rides the standing
+   second-source-of-truth law, not the closure claim, and is unaffected by the amendment.
