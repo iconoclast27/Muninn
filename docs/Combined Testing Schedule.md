@@ -151,7 +151,12 @@ machine halves landed: M-f24 P11 re-anchor (mock pins the widened interface) + M
 true / not-wired null / exact false at the `listNotes` surface, red receipts measured at HEAD scratch,
 exit 1 → green in 30 × GREEN). The CHAT rendering of the row flag (does a listed row show drift at the
 surface) is a SEPARATE face — not ruled at face ①'s act, no observable invented here; it stays open
-until its own word.
+until its own word. **Dated conform 2026-11-29 (Ledger §23):** seam MEASURED — no chat verb consumes
+the door's `listNotes` (`createVerbExecutors` impl set, Huginn root: the only rows shown at the
+surface today are notesLike HIT rows, which carry the adr-03 per-row `[STALE]` marker). The face is
+RULED two-step (Dan's word "B' — two-step listing verb"): the chat LISTING-VERB face must be ruled
+FIRST (its D-1 authority fight priced at the next boundary), rendering rides after; no rendering
+authored here, face now awaits the listing-verb ruling.
 
 ### H7 — Verbose lane trace (authored 2026-11-28, as the adr-02 trace faces landed both roots; observational — machine halves: both chains zero-edit green at the landings, 29 × GREEN Muninn / 18 × GREEN Huginn, typecheck exit 0)
 
@@ -217,8 +222,24 @@ Reportable observables at the chat surface (law pointer only — mechanics live 
    shape) to REAL-existence at this smoke; if ABSENT, the honest branch is the acceptable outcome and
    the row stays open with the measured outcome recorded.
 
+### H11 — The honest labels actually SURFACE in answers (R2/S4 empirical face — Dan's "approved, but we'll see if it works"; authored 2026-11-29 as the smoke-task leg; observational, machine halves NONE — the efficacy question is smoke-only by nature; mechanism law lives in adr-03 labels / adr-04 disclosure / adr-07+adr-05 cap-bite, pointers only here)
+
+Reportable observables at the chat surface (human-report rows; no machine assertion — EFFICACY, not mechanism):
+
+1. A notesLike turn: the answer's framing reflects the SIMILARITY-not-lexical stance (report whether
+   the answer hedges/explains similarity — never presents rows as exactness or recency).
+2. A zero-call answer turn (tools offered): the tool-skip notice surfaces BEFORE the answer (notices
+   + transcript machinery) and the answer's framing shows whether the model leans on it; never a
+   repair either way (adr-04 law — this row measures the LABEL working, not the mechanism).
+3. A cap-bite turn (only if the walk reaches one — not forced): the adr-05 header clause present AND
+   reflected, or absent-when-false.
+4. R5 (H10) and the disclosure faces (H6/H9) graduate only AS OBSERVED at this smoke — reportable
+   rows, nothing invented.
+
 Today: H1–H5 authored 2026-11-27 (rebuild seams); H6/H7 authored 2026-11-28 as the T15 door-narrow
 legs and the adr-02 trace faces landed; H8 authored 2026-11-28 as the `web__` carve-out LAW landed
 (observables not yet run — implementation legs are gates); H6 carries dated freshness conforms
-(adr-03 hit face + 2026-11-29 row-side flag face, machine halves landed); H9/H10 authored 2026-11-29
-as the adr-04 tool-skip leg and R5 runtime verify landed (Ledger §22); no other blocks yet.
+(adr-03 hit face + 2026-11-29 row-side flag face, machine halves landed; row-flag SURFACE ruled two-
+step 2026-11-29 — listing verb owed first, Ledger §23); H9/H10 authored 2026-11-29 as the adr-04
+tool-skip leg and R5 runtime verify landed (Ledger §22); H11 authored 2026-11-29 as the R2/S4 smoke
+-task leg (Ledger §23); no other blocks yet.

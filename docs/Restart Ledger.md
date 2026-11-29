@@ -787,3 +787,31 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
   acts unchanged; M-f32/M-f33 kept green (adr-05); `main.js` never staged both roots; `opencode.jsonc`
   never staged; only :memory: stores touched (no vault face); remote unchanged — push stays a separate
   act at pass end with the reminder owed (§21 item 4).
+
+## 23. Amendment 2026-11-29 (run-3 receipts + sweep-boundary rulings; Coder sweep 5 closes — carrier authored)
+
+- **Run 3 (the ~10⁵ memory face finally MEASURED, requested-run):** 50 k/100 k rows on the committed
+  store face, `:memory:`, CPU-only, synthetic 768-dim vectors, no Ollama: seed 352/1508 s, query past
+  cap 200/360 ms (hits=20), rss 495/482 MB — exit 0 both. Dated corrections landed in
+  `docs/research/ann-cost-findings.md` (plateau claim's domain: grows with store past 2× cap; memory
+  face HOLDS at 10⁵; seed superlinear ~25 min CPU @10⁵ before embedder).
+- **Boundary rulings (Dan's acts at the sweep boundary, options priced by the executor before the word):**
+  capBite H-side PRESENTATION RULED "B — header clause" → Huginn root `docs/decisions/adr-05.md`
+  (Accepted): notesLike header rides ONE clause when the door's `capBite` is true, NEVER when false;
+  tool-skip WORDING act landed, Dan verbatim "No tools were called, answer produced by model" —
+  adr-04 dated addendum, constant-only, mechanism untouched; row-flag SURFACE face RULED "B' —
+  two-step": seam measured — NO chat verb consumes the door's `listNotes` (only notesLike HIT rows
+  reach the surface, adr-03 `[STALE]` marker), so the listing-VERB face must be ruled FIRST (D-1
+  authority fight priced at the next boundary) and rendering rides after — NOTHING authored for it
+  this pass. R2/S4 smoke-task leg authored as schedule block H11 (observational).
+- **Carrier authored (untracked staging, law):** `Huginn/docs/AGENTS/Inkling Tasks 2026-11-29T2011Z.md`
+  — packets P-W1 (wording constant, f45 re-anchor NOT needed: imported identity, adjudicated) + P-S8
+  (notesLike answer body moves VERBATIM to node-safe core-search.ts + `CAP_BITE_CLAUSE` + surface
+  delegates — P-S3 loadability pattern; H-f48 RED-FIRST: committed tree lacks `notesLikeAnswer` →
+  seam-absence red; chain 19→20). APPEND-report instruction stated at the Boundary (report law).
+- **Requested-first law (Dan, verbatim 2026-11-29: "in future, any long resource-consuming run should
+  be requested")** dated on the central memory shelf; run 3 itself ran on Dan's explicit "1" word.
+- **Gates unchanged:** step 7's merged smoke NOT opened (Dan's word "Not yet" — release line stays
+  empty, pre-restart-record branch stays alive until the smoke passes); rebuild legs landed (f42–f47,
+  chains 30/19 green); open by ruling: listing-verb face awaiting its word, adr-05 clause wording
+  (executor's draft), real-Obsidian face (H10), H9 rendering observables at smoke.

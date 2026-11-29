@@ -19,6 +19,25 @@ scoring (adr-37 `ORDER BY path, ord` keeps the selection deterministic).
 
 Run 2 (same script): 10 000 → 141.2 ms; 20 000 → 137.3 ms (repeat-plateau confirmed).
 
+Run 3 (dated amendment 2026-11-29, Ledger §23 — the ~10⁵ memory face finally MEASURED; it had
+been extrapolation-not-measured. Same script face, sizes 50 000/100 000, ONE PROCESS PER SIZE
+(memory must not carry across runs), scratch of the COMMITTED tree, `:memory:` store, synthetic
+768-dim deterministic vectors, CPU-only, NO Ollama (seed/embed throughput GPU-class, routed around);
+requested-first law honored going forward — this run predates the law act, it ran on Dan's "1" word):
+
+    rows=50000   seed=352 s    query5avg=200.0 ms   rss=495 MB
+    rows=100000  seed=1508 s   query5avg=359.7 ms   rss=482 MB   (hits=20, cap select)
+
+Dated consequences against §2 (corrections, not restatements):
+- The §2 "PLATEAU by construction" finding held only UP TO 2× the cap: past 20 k the per-query
+  cost grows with STORE size (137 → 200 → 360 ms). The cap bounds the SCORE LOOP; the SELECT JOIN
+  / ORDER BY materializes before LIMIT. At 10⁵ chunks the door answer is ~0.36 s + embed — still
+  comfortably inside a tool round, so the ANN-library refusal holds at measured scale.
+- Memory face holds: 482 MB at 10⁵ (433/495/482 at 20/50/100 k — flat-to-sublinear; wasm sqlite
+  + FTS overhead dominates). No OOM on a 3.3 GB-free box; the 10⁵ concern dissolves at measured scale.
+- Seed/reindex scales SUPERLINEARLY (2.6 → 7.0 → 8.7 s per 1 k rows): ~25 min CPU-only seeding at
+  10⁵ chunks BEFORE any embedder time; the throughput remainder stays GPU-class-dominated.
+
 ## 2. Findings
 
 1. **Query cost is PLATEAUED BY CONSTRUCTION.** At 20 000 rows the per-query cost equals the
