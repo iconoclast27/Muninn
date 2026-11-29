@@ -145,6 +145,14 @@ pointer only, the law lives at `docs/decisions/adr-01.md`):
    `src/muninn-api.ts` compile against the narrowed door; the version-skew guard at
    `src/main.ts:190`/`:192` stayed).
 
+**Dated conform 2026-11-29 (Ledger §22, door `115ee3c` / mirror `afc7353`):** the ROW-side freshness
+flag (adr-04 face ①, Dan "Face 1, flag it.") rode the door's `NotesRow`/mirror `ListNotesRow` —
+machine halves landed: M-f24 P11 re-anchor (mock pins the widened interface) + M-f30 F4–F6 (drift
+true / not-wired null / exact false at the `listNotes` surface, red receipts measured at HEAD scratch,
+exit 1 → green in 30 × GREEN). The CHAT rendering of the row flag (does a listed row show drift at the
+surface) is a SEPARATE face — not ruled at face ①'s act, no observable invented here; it stays open
+until its own word.
+
 ### H7 — Verbose lane trace (authored 2026-11-28, as the adr-02 trace faces landed both roots; observational — machine halves: both chains zero-edit green at the landings, 29 × GREEN Muninn / 18 × GREEN Huginn, typecheck exit 0)
 
 Reportable observables at the dev console + chat (adr-02 is the law — `docs/decisions/adr-02.md`,
@@ -187,7 +195,30 @@ Reportable observables at the chat surface, at the carve-out (law: Huginn root `
 4. The crawl is NOT here: nothing in this build offers a crawl verb; the `web__` namespace simply
    leaves room (ruling d — carve-out only).
 
+### H9 — Tool-skip disclosure: a zero-call answer says so (authored 2026-11-29 as the adr-04 leg LANDED — Huginn root law `docs/decisions/adr-04.md`, Dan "We'll go C."; machine halves H-f45 V9a/b/c GREEN in chain 19 × GREEN exit 0)
+
+Reportable observables at the chat surface (law pointer only — mechanics live in the adr):
+
+1. A tools-offered turn that answers with ZERO tool calls shows the honest notice (`TOOL_SKIP_DISCLOSURE`,
+   executor's draft wording — a wording act may re-word the constant without touching the mechanism)
+   surfacing BEFORE the answer via the existing notices channel; the answer itself rides §7/D-11
+   UNCHANGED — no nudge, no regeneration, no refusal.
+2. Counterfaces show NOTHING: a call-backed answer and a no-executors turn carry no notice
+   (H-f45 V9b/V9c pins).
+3. Never a repair: the disclosure annotates, it does not change what the model did or the turn cost.
+
+### H10 — Lexical retrieval at core's untyped `search.query`: REAL-Obsidian existence (authored 2026-11-29 as R5's runtime verify LANDED — H-f47 W1–W3 machine halves green under tsx, verified-not-ruled; the REAL-Obsidian face was NOT measurable from tsx and stays owed HERE, at step 7's merged smoke, smoke vault only)
+
+1. A lexical question ("find notes containing the exact words X") consults `vault__searchVault` and
+   answers with the honest header ("exact words, Obsidian's own index — NOT similarity") plus mapped
+   hits (path|filename + first match snippet), OR its honest "not reachable in this Obsidian build"
+   tool-error if the running core lacks the seam — never invented results, in either case.
+2. If the seam is PRESENT in the installed core, the R5 row graduates from runtime-verified (fixture
+   shape) to REAL-existence at this smoke; if ABSENT, the honest branch is the acceptable outcome and
+   the row stays open with the measured outcome recorded.
+
 Today: H1–H5 authored 2026-11-27 (rebuild seams); H6/H7 authored 2026-11-28 as the T15 door-narrow
 legs and the adr-02 trace faces landed; H8 authored 2026-11-28 as the `web__` carve-out LAW landed
-(observables not yet run — implementation legs are gates); H6 carries a dated freshness conform
-placeholder (adr-03, legs gated); no other blocks yet.
+(observables not yet run — implementation legs are gates); H6 carries dated freshness conforms
+(adr-03 hit face + 2026-11-29 row-side flag face, machine halves landed); H9/H10 authored 2026-11-29
+as the adr-04 tool-skip leg and R5 runtime verify landed (Ledger §22); no other blocks yet.

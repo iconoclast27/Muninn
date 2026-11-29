@@ -747,3 +747,43 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
 - **Docs landings this amendment:** `adr-07.md` + index row 07 + docket R3 flip (disclosure face
   RULED; seed/memory remainders stay open-by-ruling) + this amendment (one Muninn docs commit);
   central Shape Map S6 row conformed. Carriers appended (untracked staging). No code by the Coder.
+
+## 22. Amendment 2026-11-29 (delegated sweep 5 lands — P-N1/P-S6 door + P-S3/P-S5 loop + mirror conforms; Coder review + landing)
+
+- **The whole delegated pass landed in binding order (door commit first, paired per repo):** Muninn
+  door commit `115ee3c` (P-N1 freshness-flag door leg + P-S6 capBite door leg: api.ts field+stamp+
+  propagate, M-f34 RED-first quartet, conform f22/f24, chain 29→30) BEFORE Huginn commit `afc7353`
+  (P-S6/P-S7 mirror interface conforms + P-S3 R5 verify home/delegate/H-f47 + P-S5 disclosure
+  constant/guard/V9 rows, chain 18→19). Both carriers mined+deleted after the landing (untracked
+  staging, law): `Muninn/docs/AGENTS/Inkling Tasks 2026-11-29T1027Z.md`, `Huginn/docs/AGENTS/Inkling
+  Tasks 2026-11-29T0918Z.md` — both carried appended Inkling sweep-end reports (report law: every
+  carrier Boundary now states the APPEND instruction, central memory shelf dated 2026-11-29).
+- **Verdicts measured at the landing trees (Coder, not Inkling claims):** Muninn typecheck exit 0 AND
+  `npm run fixtures` 30 × GREEN exit 0, chain M-f01–M-f24 + M-f29–M-f34 at `package.json:11`; Huginn
+  typecheck exit 0 AND 19 × GREEN exit 0, chain + H-f47. RED-first receipts, honest-red scratch of the
+  COMMITTED tree at HEAD + the new fixtures: `[F30] RED — 3 failure(s)` exit 1 (F4/F5/F6 FAIL, runtime
+  verdict lines) and `[F34] RED — 4 failure(s)` exit 1 (R1–R4 FAIL; R4 shows the k=20 window rode, the
+  mark absent) — real reds, not type-level; both turned GREEN at the pins. H-f47 is a guard (first-green,
+  header carries the written justification: R5 is an existence/shape proof, the committed seam is already
+  shape-tolerant and honest — nothing to red against); the REAL-Obsidian existence face stays smoke-owed
+  (schedule H10 authored at this amendment).
+- **Conform adjudications (off-pin edits adjudicated, not silently accepted):** three `stale: null`
+  row-literal stamps in `api.ts` (report rows, necessity measured: contextual `NotesRow` positions —
+  `listNoteRows(…): NotesRow[]` return literal, `const notes: NotesRow[]` push, rows-map from
+  `listNoteRows`) required by the widened interface; f22/f24 mock-literal conforms were PINNED
+  (conform-closure law honored); f45's V9 double-angle correction row adjudicated — tree now carries
+  the pinned spelling verbatim. **One deviation found by Coder, not by the report:** `core-search.ts`
+  two header comment rules 80-char vs the pin's 77 (pin promised EXACTLY-this-content) — adjudicated
+  cosmetic, re-inked to the pin at the landing, file now byte-exact vs pinned block (re-diffed).
+- **Docket conforms this amendment:** R1 leg-landed (P-S5 at `afc7353`, H-f45 V9 green; wording act
+  still open-by-ruling), R3 disclosure-face LANDED (door at `115ee3c`, M-f34 red→green receipts), R5
+  flipped to RUNTIME-VERIFIED (H-f47 W1–W3 under tsx; stays verified-not-ruled, real-Obsidian face
+  smoke-owed), R10 ① legs landed (door `115ee3c` + mirror conform `afc7353`).
+- **Schedule:** H6 dated conform (row-side flag machine halves M-f24 P11 / M-f30 F4–F6 landed; chat
+  rendering of the ROW flag stays a separate open face — no observable invented), NEW H9 (tool-skip
+  disclosure observables, machine halves H-f45 V9a/b/c) and H10 (real-Obsidian lexical existence,
+  machine half H-f47) authored.
+- **Gates unchanged:** release line empty (no version/tag/CHANGELOG act); rebuild legs + their per-leg
+  acts unchanged; M-f32/M-f33 kept green (adr-05); `main.js` never staged both roots; `opencode.jsonc`
+  never staged; only :memory: stores touched (no vault face); remote unchanged — push stays a separate
+  act at pass end with the reminder owed (§21 item 4).
