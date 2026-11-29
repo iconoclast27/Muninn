@@ -6,7 +6,7 @@ Rows are findings with measured receipts; closure is Dan's ruling. Fixture numbe
 
 | # | Finding | Status (measured) |
 |---|---|---|
-| R1 | Tool-skip policy (a weak model answering without calling when it should) | **OPEN by ruling D-11** — no nudge policy ratified; the client only counts rounds, caps the loop, and reads no-tool-call as the answer |
+| R1 | Tool-skip policy (a weak model answering without calling when it should) | **RULLED 2026-11-29 (D-20, Dan verbatim "We'll go C." over the priced set {A,B1,B2,C,D,E})** — detect-and-disclose: a zero-call answer in a tools-offered turn rides an honest notice, never a nudge; Huginn root `docs/decisions/adr-04.md` (Accepted); D-11's ride-intact law and the unruled nudge predicate both stay; tier floor refused (measured: capability ≠ discipline); leg packet P-S5 on live carrier `docs/AGENTS/Inkling Tasks 2026-11-29T0918Z.md` (Muninn root note: pins ride Huginn root) |
 | R2 | Per-result self-description efficacy (does the honest label actually surface?) | **owed empirical test** — a smoke-task leg on the new turn anatomy, not yet run ("approved, but we'll see if it works") |
 | R3 | ANN / vector-index cost beyond ~10k chunks | **OPEN (D-15)** — never blocks; Muninn measurement pass owed post-rebuild |
 | R4 | Door expansion (families beyond `notesLike`) | **deferred (OQ-G)** — separate contract acts, Muninn leads |

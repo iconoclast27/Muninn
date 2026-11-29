@@ -615,3 +615,32 @@ Measured receipts, both repos, 2026-11-26:
   awaits its word; `listNotes` `NotesRow` flag face stays OPEN (adr-03 §4); release line still empty,
   step 7's merged smoke still held. Ready for the next tasking batch (opens with the Inkling feedback
   block, this amendment's face).
+
+## 16. Amendment 2026-11-29 (design acts — S3 opened + S5 ruled; Coder sweep 5 opens)
+
+- **D-20 (tool-skip policy, 2026-11-29).** Dan's ruling act, verbatim: "We'll go C." — over the
+  FULL priced option set re-presented before the word {A do-nothing/status-quo, B1 nudge-always-once,
+  B2 nudge-on-vault-affordance-heuristic, C detect-and-disclose, D tier floor, E hybrids C+B1 / A+C}:
+  option C ratified. **C — detect-and-disclose:** the zero-executed-call answer in a tools-offered
+  turn rides an honest disclosure notice (existing `outcome.notices` channel, BEFORE the answer —
+  modes' auto-decision precedent; `onNotice` cap-notice precedent `turn.ts:378`), constant home
+  `TOOL_SKIP_DISCLOSURE` beside `TOOL_DATA_STANCE` in `src/chat/turn.ts`. NO nudge (its predicate is
+  D-11's undefined half — unopened territory), NO tier floor (refused on measured evidence: the
+  skip case SUPPORTED calls and chose not to — capability ≠ discipline, `prototype-findings.md` §3).
+  D-11 rides intact: tool-less answers stay answers. Law: Huginn root `docs/decisions/adr-04.md`
+  (Huginn owns chat anatomy); docket row R1 flipped with this dated addendum; wording is the
+  executor's draft, disclosed, a separate wording act (adr-03 `[STALE]` precedent).
+- **S3 (R5) opened** by Dan's 2026-11-29 act "Work on S3": node-safe logic home `src/harness/core-search.ts`
+  (body verbatim from `surface.ts:150-173`, structural app face — the obsidian value-import makes
+  surface.ts tsx-unloadable, fprobe measured `ERR_MODULE_NOT_FOUND`), `surface.ts` delegates, H-f47
+  guard with the mandated written first-green justification IN its header (Design §4 first-green law),
+  chain extends to 19 entries. Real-Obsidian existence face stays smoke-owed explicitly.
+- **Both legs on ONE carrier** (throughput law): `Huginn/docs/AGENTS/Inkling Tasks 2026-11-29T0918Z.md`
+  packets P-S3 (S3) + P-S5 (S5, riding f45 — no new fixture, no second chain edit; f45 edited, its
+  rows V9a/V9b/V9c: disclosure rides verbatim / call-backed answer gets none / no-executors gets
+  none). Boundary at carrier end: Huginn `typecheck` exit 0 + 19 × GREEN (chain `package.json:11`
+  gains only `&& tsx src/fixtures/f47.ts`). No data dependency P-S3→P-S5 (disjoint files); pins
+  ordered turn.ts-before-f45 inside P-S5 so f45's earned expectation closes in-packet.
+- **Docs landings this amendment (measured):** Huginn `adr-04.md` + index row; Muninn docket R1 row
+  flipped + this amendment; central Shape Map S3/S5 rows updated. No code pinned by this amendment —
+  code lands at the Inkling pass, Coder reviews and commits at the next landing.
