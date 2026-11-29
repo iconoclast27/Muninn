@@ -694,3 +694,16 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
 - **Docs landings this amendment:** research pair + scripts pair (tracked receipts) + README gap
   conform + docket R3/R6/R7 conforms + this amendment; central Shape Map S6/S7/S8 rows. No code
   pinned (research benches are receipt scripts, not chain, not fixtures).
+
+## 19. Amendment 2026-11-29 (S8 ratified — the frozen door becomes standing law; Coder sweep 5)
+
+- **Dan's act (verbatim: "A is ratified.")** over the S8 priced set {A frozen stays, B named-consumer
+  expansion, C selector vocabulary, D related/anchor-neighbours, E internal-only, F retire-the-door}
+  — recorded as **ADR 06 Accepted**: the frozen door contract (adr-01) is standing law; expansion
+  only as a NEW contract act against a NAMED consumer (consumer-not-named refusal binding); F
+  refused outright; B/C/E kept as PROCEDURES in the record, not taken. Reading of record: the act
+  matches the S8 ratification-proposal wording; S6's cap-bite DISCLOSURE set stays owed.
+- **No code:** the frozen door IS the committed state — ratification closes the question, changes
+  nothing. Docket R4 flipped CLOSED (no reopening — future need = new contract act). Index row 06.
+- **Docs landings this amendment:** `adr-06.md` + index + docket R4 flip + this amendment; central
+  Shape Map S8 row + update log. Muninn docs commit stands at this amendment.
