@@ -54,3 +54,19 @@ for stringified args is cheap insurance (older/edge models may emit JSON text �
    self-correction loop, no bespoke envelope needed.
 4. `notesLike` as a tool description can carry the door's honest label ("ranked, semantic, not freshness")
    and its response carries scores — the per-result disclosure doctrine (D-5) rides this channel for free.
+
+## 4. Dated addendum 2026-11-30 — the 400 face, measured vs local server 0.40.18
+
+`GET /api/version` = `0.40.18`. The REQUEST-wire echo shape (assistant `tool_calls` re-sent in the
+next round) is asymmetric between string and object `arguments` — measured at `127.0.0.1:11434`:
+
+- echo `arguments: "{\"a\":2,\"b\":2}"` (STRING — what the streaming fragments accumulate to, the
+  OpenAI-COMPAT shape) → **HTTP 400**, body `{"error":"Value looks like object, but can't find
+  closing '}' symbol"}` — the whole request dies, the turn gets no transport answer;
+- echo `arguments: {"a":2,"b":2}` (OBJECT) → request accepted (the follow-on 500 was CUDA OOM from
+  the foreign GPU process, trust-rule territory — a different face).
+
+Consequence for the loop anatomy: the client MUST JSON-parse the accumulated `arguments` fragments
+before re-sending the assistant echo — string echoes are the compat endpoint's shape, not native.
+Huginn fix landed at `src/chat/turn.ts` (`wireArguments`, malformed class echoes the disclosed empty
+object) with H-f45 V10a/b/c RED-FIRST then GREEN; release `0.1.0-test.2` (Huginn root, 2026-11-30).
