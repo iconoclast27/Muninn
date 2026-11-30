@@ -37,6 +37,17 @@ flagged stale against cache change events — supports the door's honest-label d
   **not officially typed**; community typings (obsidian-typings) cover it. Design must verify it at
   runtime, or expose lexical search via core's untyped surface with a written justification. Flagged,
   not assumed.
+  - **Amended 2026-11-30 — the assumption above is MEASURED FALSE, and the seam is DEAD in the installed
+    build** (docket R5's dated closure in `docs/Tracked Issues.md` carries the ruling + the landing): in
+    `/usr/lib/obsidian/obsidian.asar` (obsidian 1.15.1) `app.search` is NEVER assigned, and core global
+    search is a workspace-view **leaf** driven by an async DOM queue (`openGlobalSearch` →
+    `ensureSideLeaf("search", …)`; `getGlobalSearchQuery` reads leaf state; the `registerCliHandler("search", …)`
+    handlers return `{file: d.path, matches: p}`) — there is no callable search API on `App`. The community-typings
+    `search: null | unknown` (`package/dist/cjs/types.d.cts:22905`, the local `dist/` grounding copy —
+    gitignored, not tracked canon) belongs to a **preview subview** class (`type: "preview"`, parent
+    `MarkdownView`), never `App`. The lexical verb therefore re-anchors to OFFICIAL accessors only
+    (`Vault.getFolderByPath` obsidian.d.ts:10220 + `Vault.cachedRead` obsidian.d.ts:10290, measured in
+    `Huginn/node_modules/obsidian/obsidian.d.ts`).
 - **Command palette — CORRECTED by Dan's act 2026-11-26 (D-9): the palette is API/MCP-facing.** The
   official typings do expose the command object: `export interface Command` at line 2826 — `id`, `name`,
   `icon`, `mobileOnly`, `repeatable`, `callback`, `checkCallback`, `editorCallback`, `editorCheckCallback`,

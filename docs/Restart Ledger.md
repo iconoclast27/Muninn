@@ -862,3 +862,53 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
   release-act law's home is the Walkthrough's sequence; `docs/Combined Testing Schedule.md:8–10`
   pairing line; `docs/Release Ritual -- Walkthrough.md` dated conform; this §9 step-7 row. This section
   is the ruling record; every other site is a dated amendment, never a restatement.
+
+## 26. Amendment 2026-11-30 (H1 smoke defect report + Dan's two words — lexical re-anchor, chat copyability; Coder sweep lands UNCOMMITTED)
+
+- **The H1 smoke report (`Muninn/docs/testing report.md`, untracked carrier) carries three defect
+  faces, byte-diagnosed against the committed tree:** ① `muninn__notesLike` answered the door-ABSENT
+  branch in a vault where Muninn was loaded and ready — `bytes=128` at report lines 16 and 35, exactly
+  the committed 128-byte string in `Huginn/src/harness/surface.ts`: the door was captured as a VALUE at
+  surface-construction time (`main.ts` `registerView`, before `onLayoutReady`'s `awaitMuninnReady()`
+  assigns it). ② `vault__searchVault` answered the dead-seam branch every time — `bytes=118` at report
+  lines 10/13/38/45, the committed `search.query`-absent string. ③ `vault__listFolder` missed three
+  times (71/64/68 b at :19/:22/:25) — NOT a defect: honest misses on model-guessed paths, already
+  reading Obsidian's own folder objects.
+- **Dan's two words 2026-11-30 (the rulings this amendment records):** *"post-restart, Huginn should be
+  looking to Obsidian search for simple search and list"* (the core-family verbs read Obsidian's OWN
+  machinery; the door answers only the semantic family) and *"While you're at it, make the chat text
+  copyable so that I can paste it for you rather than paraphrasing."* (report's own request line, :51 —
+  ruled as Huginn `docs/decisions/adr-06.md`, Accepted 2026-11-30).
+- **R5 IS MEASURED DEAD, not unverified (the finding that re-anchors the verb):** the installed bundle
+  `/usr/lib/obsidian/obsidian.asar` (obsidian 1.15.1) NEVER assigns `app.search`; core's own global
+  search is a workspace-view LEAF driven by an async DOM queue (`openGlobalSearch` →
+  `ensureSideLeaf("search",…)`), not a callable API; the community-typings `search: null | unknown`
+  belongs to a PREVIEW subview class (`type: "preview"`, parent `MarkdownView`), never `App`. The
+  lexical verb therefore re-anchors to OFFICIAL accessors only — Obsidian's folder objects from the
+  root at its own map key `'/'` (`getFolderByPath`, obsidian.d.ts:10220) + `Vault.cachedRead`
+  (obsidian.d.ts:10290), a transient literal scan (no index behind it, `.md`-only disclosed;
+  `getMarkdownFiles()` never appears — enumeration law).
+- **Landed (all UNCOMMITTED — commit/push act is Dan's word, owed at the next boundary):** Huginn —
+  `surface.ts` (door rides LIVE as a getter `getMuninnApi()`, the absent/skew string byte-identical;
+  `listFolder` honest reject now NAMES the vault's top-level folders), `main.ts` (the call site passes
+  `() => this.muninnApi ?? this.discoverMuninnApi()`), `core-search.ts` (the re-anchored `searchVaultImpl`
+  + `FILE_SCAN_CAP` 4000 / rows 200 / snippets 160, honest empty-query/unreachable-root/none branches,
+  the scan-cap bite clause in the adr-05 shape), `manifest.ts` (V-face retag core-untyped → **official**
+  + honest description), `chat.ts` (services doc conform), `chat-view.ts` + `styles.css` (ADR-06 copy
+  affordance: per-bubble `Copy` button answering with the session's RAW text, refused clipboard = a
+  `Notice`, selection named per surface because `user-select` does not inherit), `f47.ts` RE-ANCHORED at
+  the new seam (same number; red earned FIRST by importing `FILE_SCAN_CAP`, which throws against the
+  committed tree), `f42.ts` V8 pin re-earned RED against the committed manifest (exit 1) then green at
+  the retag, `recipes/tag-assignment.md` + `bundled.ts` as a byte-identical pair (H-f46 V1's byte-equality
+  law: the stale "Obsidian's own index" sentence is scan-honest now). Muninn — docket R5 dated amendment
+  (the closure), `docs/research/obsidian-verb-surface.md` §3 amendment, `docs/research/README.md` gap
+  line, `docs/research/streaming-and-platform-findings.md` split conform, `docs/Design Report.md` §4
+  row + §9 open list, `docs/Combined Testing Schedule.md` H1 copyability conform + H10 re-authored +
+  Today footer. NO door edit (`api.ts` untouched — the narrowed contract stays frozen); no version/tag/
+  release act; the pre-existing dirty `main.js` bundles untouched.
+- **Verdicts measured at the landing tree (Coder, not claims):** Huginn `npm run typecheck` exit 0 AND
+  `npm run fixtures` 20 × GREEN exit 0, chain of record `package.json:11` unchanged (`f47` re-anchored
+  in place); Muninn docs pass only, no chain edit.
+- **Still owed:** the copyability face and the REAL-vault lexical face are smoke-owed (schedule H1
+  dated conform, H10 re-authored — the old accept-absent escape hatch is GONE); commit/push gated to
+  Dan's word; `docs/decisions/adr-06.md` is new-untracked awaiting the docs pass.

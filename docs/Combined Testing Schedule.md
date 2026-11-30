@@ -26,6 +26,20 @@ Reportable observables from opening the chat (no console), at the new turn anato
    ungated (D-1/D-4 law; the gated write set is policed by H-f42 at the manifest seam, its modal
    observables ride the gate-leg blocks).
 
+**Dated conform 2026-11-30 (Huginn root `docs/decisions/adr-06.md`, Accepted — Dan's word "make the
+chat text copyable so that I can paste it for you rather than paraphrasing"; the H1 smoke's own
+request line was the carrier): the COPYABILITY face rides this block again.**
+
+4. The chat text is COPYABLE: every message bubble (both roles) carries a `Copy` affordance, and
+   pasting its result round-trips the model's MARKDOWN (fences/lists/headings arrive as the model
+   emitted them, not flattened) — the affordance answers with the session's raw text, not the
+   rendered DOM (adr-06 law 1). A drag-select across a bubble is the convenience half and must also
+   work (selection named per surface, law 2).
+5. A refused clipboard says so as a `Notice` naming the cause and the select-instead alternative —
+   and the chat transcript shows NO status line (the session's messages are the LLM's input, law 3).
+6. Reportable: paste one answer into a file and report whether it round-trips byte-for-byte with the
+   model's text (this is the face Dan's word asked for; observational).
+
 ### H2 — Validator choke point (authored 2026-11-27, as the validator seam landed; the error channel itself round-trips at the client-wiring leg)
 
 Reportable observables at the chat surface (no console), at the new turn anatomy:
@@ -214,15 +228,19 @@ Reportable observables at the chat surface (law pointer only — mechanics live 
    (H-f45 V9b/V9c pins).
 3. Never a repair: the disclosure annotates, it does not change what the model did or the turn cost.
 
-### H10 — Lexical retrieval at core's untyped `search.query`: REAL-Obsidian existence (authored 2026-11-29 as R5's runtime verify LANDED — H-f47 W1–W3 machine halves green under tsx, verified-not-ruled; the REAL-Obsidian face was NOT measurable from tsx and stays owed HERE, at step 7's merged smoke, smoke vault only)
+### H10 — Lexical retrieval: REAL-Obsidian existence at the re-anchored seam (authored 2026-11-29 as R5's runtime verify LANDED; **AMENDED 2026-11-30 — the seam the original block policed is MEASURED DEAD** (docket R5's dated amendment: the installed bundle never assigns `app.search`), and Dan's word "post-restart, Huginn should be looking to Obsidian search for simple search and list" re-anchored the verb to official accessors; machine halves: H-f47 re-anchored W1–W6 GREEN, chain 20 × GREEN exit 0, typecheck exit 0; the REAL-Obsidian face is NOT measurable from tsx and stays owed HERE, at step 7's merged smoke, smoke vault only)
 
-1. A lexical question ("find notes containing the exact words X") consults `vault__searchVault` and
-   answers with the honest header ("exact words, Obsidian's own index — NOT similarity") plus mapped
-   hits (path|filename + first match snippet), OR its honest "not reachable in this Obsidian build"
-   tool-error if the running core lacks the seam — never invented results, in either case.
-2. If the seam is PRESENT in the installed core, the R5 row graduates from runtime-verified (fixture
-   shape) to REAL-existence at this smoke; if ABSENT, the honest branch is the acceptable outcome and
-   the row stays open with the measured outcome recorded.
+1. An exact-words question reaches `vault__searchVault` and answers with the honest header
+   ("exact words, transient scan through Obsidian's own folder tree — NOT similarity, no index
+   behind it") plus mapped rows `path (N hits) — first matched line`, ranked hits-desc then path-asc;
+   OR an honest tool-error (empty query, unreachable vault root) — never invented results, either way.
+2. **REAL existence, the point of this block:** a word that IS in a smoke-vault note must return a
+   row for that note through the REAL installed core's folder objects + `cachedRead` — the old
+   accept-absent escape hatch is GONE (the seam is not a runtime question any more: absent means a
+   defect in the re-anchored walk, not an absent core API).
+3. The path guesses that missed in the H1 smoke (report.md:19/22/25) now name what Obsidian has: an
+   unknown folder answers with the vault's top-level folders, so the next call is addressed — never
+   a guessed one.
 
 ### H11 — The honest labels actually SURFACE in answers (R2/S4 empirical face — Dan's "approved, but we'll see if it works"; authored 2026-11-29 as the smoke-task leg; observational, machine halves NONE — the efficacy question is smoke-only by nature; mechanism law lives in adr-03 labels / adr-04 disclosure / adr-07+adr-05 cap-bite, pointers only here)
 
@@ -236,7 +254,9 @@ Reportable observables at the chat surface (human-report rows; no machine assert
 3. A cap-bite turn (only if the walk reaches one — not forced): the adr-05 header clause present AND
    reflected, or absent-when-false.
 4. R5 (H10) and the disclosure faces (H6/H9) graduate only AS OBSERVED at this smoke — reportable
-   rows, nothing invented.
+   rows, nothing invented. (**Amended 2026-11-30:** R5's seam question is CLOSED by measurement —
+   what graduates at this smoke is the re-anchored walk's REAL-Obsidian existence face, H10 item 2,
+   not an absent-or-present verdict.)
 
 Today: H1–H5 authored 2026-11-27 (rebuild seams); H6/H7 authored 2026-11-28 as the T15 door-narrow
 legs and the adr-02 trace faces landed; H8 authored 2026-11-28 as the `web__` carve-out LAW landed
@@ -244,4 +264,8 @@ legs and the adr-02 trace faces landed; H8 authored 2026-11-28 as the `web__` ca
 (adr-03 hit face + 2026-11-29 row-side flag face, machine halves landed; row-flag SURFACE ruled two-
 step 2026-11-29 — listing verb owed first, Ledger §23); H9/H10 authored 2026-11-29 as the adr-04
 tool-skip leg and R5 runtime verify landed (Ledger §22); H11 authored 2026-11-29 as the R2/S4 smoke
--task leg (Ledger §23); no other blocks yet.
+-task leg (Ledger §23); no other blocks yet. **Dated conforms 2026-11-30 (the H1 smoke's defect
+report + Dan's words):** H1 carries the COPYABILITY face (Huginn adr-06, Accepted); H10 is re-authored
+at the RE-ANCHORED lexical seam (docket R5's dated amendment — the untyped `search.query` seam is
+measured DEAD, the verb flags official); the chat door rides LIVE (Huginn `surface.ts`/`main.ts`,
+measured defect: `muninn__notesLike` answered the absent branch in a vault where Muninn was ready).

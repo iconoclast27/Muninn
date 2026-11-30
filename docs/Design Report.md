@@ -67,7 +67,7 @@ namespaced (e.g. `vault__readNote`, `muninn__notesLike`) so the two plugins' ver
 | `readNote` | `vault.read(file)` | verb-surface §1 |
 | `create` / `write`(modify) / `append` / `delete` / `rename` / `createFolder` | the measured Vault write surface — exactly the set D-4's gate law covers | verb-surface §1 |
 | `tags` / `properties` / `links` / `headings` answers | `metadataCache.getFileCache` → `CachedMetadata{links,embeds,tags,headings,frontmatter,blocks,…}` | verb-surface §2 |
-| `searchVault` (lexical) | core's search (`this.search.query`) — **NOT in the official published typings**: runtime-verify at first green, with a written justification | verb-surface §3 |
+| `searchVault` (lexical) | Obsidian's OWN folder objects (`getFolderByPath` from the vault root at its map key `'/')` + `children`) + the official `Vault.cachedRead` — a transient literal scan, no index behind it (**amended 2026-11-30, docket R5's dated closure: core's `this.search.query` is MEASURED DEAD — the installed bundle never assigns `app.search`; the old "runtime-verify at first green" row is retired**) | verb-surface §3 (amended) + asar receipt per R5 |
 | palette-command verbs | `app.commands.executeCommandById(id): boolean`, `findCommand`, `getCommands` — typed in the core typings; ids are `namespace:name` (`daily-notes:show-today`) | verb-surface §3 (D-9) + Dan's example act 2026-11-26 |
 | `notesLike` (semantic) | the Muninn door — the ONLY family with no native verb (second-source criterion's one survivor) | verb-surface §4 |
 
@@ -118,9 +118,10 @@ committed code at the intended seam.
 ## 9. What this design does NOT decide (open, on the record)
 
 - Tool-skip policy (D-11 open); disclosure self-description efficacy (empirical test owed);
-  ANN cost (D-15); door expansion (OQ-G); runtime verification of `search.query` (owed at first
-  green); mobile/desktop measurement; GPU-class timings; `stream:true` accumulation details
-  (research README's owed-gaps list).
+  ANN cost (D-15); door expansion (OQ-G); ~~runtime verification of `search.query`~~ (CLOSED
+  2026-11-30, docket R5's dated amendment: the seam is measured DEAD, the verb re-anchored to
+  official accessors); mobile/desktop measurement; GPU-class timings; `stream:true` accumulation
+  details (research README's owed-gaps list).
 
 ## 10. Procedure pointer
 

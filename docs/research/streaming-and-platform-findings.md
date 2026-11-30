@@ -35,6 +35,10 @@ Measured at the saved typings (silence IS the finding, `obsidian-verb-surface.md
   desktop-faces until mobile runtime says otherwise. **No mobile runtime is measurable from this
   box** — the honest close of R6's first half is that split plus the typed/official measurements;
   a mobile smoke face rides whoever runs the app there (not this apparatus).
+  - **Amended 2026-11-30 (docket R5's dated closure):** the `search.query` half of that split is
+    retired — the seam is measured DEAD and `vault__searchVault` re-anchors to official
+    `Vault.getFolderByPath` + `Vault.cachedRead` only, so the lexical family moves to the
+    platform-PLAUSIBLE half. `fileStats` stays where it was.
 
 ## 3. Docket dispositions (proposals, Dan's word owed)
 

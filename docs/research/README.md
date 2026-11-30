@@ -16,10 +16,12 @@ anatomy will be needed again. The design authored from this ground: `../Design R
 | `raw/prototype-runs.json` | Full prototype transcripts (appended per run) | the script |
 | `scripts/prototype-tool-loop.mjs` | Runnable prototype; also a template for the restart's client loop | authored 2026-11-26 |
 
-**Owed, still open (gaps, not findings):** runtime verification of core `search.query` (untyped
-surface — R5/H-f47 territory); real-vault door cost (embed + FTS) inside a tool round (the
-:memory: bench is measured; a real-vault face still rides smoke); approval pause inside a live
-tool loop; GPU-class timings (measured AS A FAILURE FACE 2026-11-29: box CUDA contention, routed
+**Owed, still open (gaps, not findings):** ~~runtime verification of core `search.query`~~ —
+CLOSED 2026-11-30 (docket R5's dated amendment: measured DEAD in the installed bundle, the lexical
+verb re-anchored to official accessors; the receipt rides `docs/research/obsidian-verb-surface.md`
+§3's amendment); real-vault door cost (embed + FTS) inside a tool round (the :memory: bench is
+measured; a real-vault face still rides smoke); approval pause inside a live tool loop; GPU-class
+timings (measured AS A FAILURE FACE 2026-11-29: box CUDA contention, routed
 around — still unmeasured numerically).
 
 **Conform 2026-11-29 (S6/S7 research pass landed — receipts `ann-cost-findings.md`,
