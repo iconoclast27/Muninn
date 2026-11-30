@@ -70,3 +70,21 @@ Consequence for the loop anatomy: the client MUST JSON-parse the accumulated `ar
 before re-sending the assistant echo — string echoes are the compat endpoint's shape, not native.
 Huginn fix landed at `src/chat/turn.ts` (`wireArguments`, malformed class echoes the disclosed empty
 object) with H-f45 V10a/b/c RED-FIRST then GREEN; release `0.1.0-test.2` (Huginn root, 2026-11-30).
+
+## 5. Dated addendum 2026-11-30 — the RESPONSE-side native shape, measured vs local server 0.40.18
+
+The live testing report's face (every query: 12 rounds of `reject=… malformed args=0b`, `end=cap`)
+traced to `src/chat/turn.ts` `readAssistantStream`: its OpenAI-shape accumulator accepted only
+STRING `fn.arguments` fragments (§1 already says responses carry `arguments:<object>`); native
+chunks carry the object and the accumulator dropped it → `argumentsJson ''` (0b) → malformed-args
+reject → echo → model re-calls → round cap.
+
+Direct stream receipt (CPU-only script vs `127.0.0.1:11434`, `qwen3.5:4b`, one tool): the call rides
+ONE whole chunk — `index` ABSENT, `id` PRESENT (`call_gggzjj15`), `function.name` whole,
+`typeof arguments === 'object'`, `arguments = {"query":"garden"}`.
+
+Consequence: the stream reader must ride BOTH shapes — string fragments (compat, policed at f45
+V1/V2) AND the whole native object (measured; object wins at the seam). Huginn landed at
+`readAssistantStream` (`argsObj` accumulation + object-wins mapping) with f45 **V11 RED-FIRST at the
+committed pre-fix tree** (V11 canned whole-object chunk → `malformed-args` decision + `{}` echo on
+the committed code, measured) then GREEN.
