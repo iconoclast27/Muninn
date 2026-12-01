@@ -912,3 +912,37 @@ Tasks 2026-11-29T1027Z.md` — packet P-N1 (door: api.ts shape+helper+two stamps
 - **Still owed:** the copyability face and the REAL-vault lexical face are smoke-owed (schedule H1
   dated conform, H10 re-authored — the old accept-absent escape hatch is GONE); commit/push gated to
   Dan's word; `docs/decisions/adr-06.md` is new-untracked awaiting the docs pass.
+
+## 27. Amendment 2026-12-01 (H1 report review + Dan's act — copyability SHAPE revised: selection IS the function, `Copy` buttons RETIRED; Coder sweep lands UNCOMMITTED)
+
+- **The second H1 smoke report (`Muninn/docs/testing report.md`, untracked carrier, 26 lines so far):**
+  H1 rows 1–4 PASS (row 2 "will need tuning as time goes on" — the validator-pair self-correction face,
+  observational), rows 5/6 flagged *"HOW BEST TO TRIGGER, the instructions are not clear"* (the refused-clipboard
+  and byte-for-byte file-paste rows had no evocable trigger — an executor-authoring defect, not a product
+  defect); H2/H3 rows bare (not run yet). Row 4 PASSED as written — Dan ruled "It's OK, H1.4 did pass
+  as written"; the revision is the SHAPE, not a failed row.
+- **Dan's act 2026-12-01 (the ruling this amendment records):** *"Implement the change meant the change
+  I wanted to make the text in the chat window selectable using the cursor and therefore copyable. Remove
+  the copy buttons, since they were not the intended functionality."* — plus the parked note (owed AFTER
+  the successful smoke, NOT implemented here, no observable authored): reformatting JSON-shaped answers
+  into human-readable chat text is a FUTURE face.
+- **Landed (docs conform first, then the code):** Huginn — `docs/decisions/adr-07.md` NEW (Accepted 2026-12-01:
+  selection named per surface KEPT as the function; `Copy` button/`copyText`/refused-`Notice`/`.huginn-chat-copy`
+  DELETED; selection copies DISPLAYED text — no raw-markdown round-trip claim; read-only/ungated/no-status-chatter
+  halves survive), `docs/decisions/index.md` row 07, `docs/decisions/adr-06.md` dated addendum §4 (never edited
+  as an acceptance record; affordance half retired by pointer), `src/ui/chat-view.ts` (button creation + click
+  listener + `copyText` method deleted — grep measured: `Notice` survives ONLY as header-comment prose, the
+  import token dropped, no live reference), `styles.css` (`.huginn-chat-copy` rule deleted; the explicit
+  selection rules KEPT — they are the whole of the function). Muninn — schedule H1 copyability block RE-ANCHORED
+  (selection observables primary, affordance rows deleted, byte-for-byte row replaced by the honest
+  displayed-text observational row; status footer conformed) + this §27. Carrier `docs/testing report.md`
+  stays untracked (H2/H3 blank — smoke not done; mine-and-delete law still pending).
+- **Verdicts measured at the landing tree (Coder, not claims):** Huginn `npm run typecheck` exit 0 AND
+  `npm run fixtures` 20 × GREEN exit 0 (chain of record `package.json:11` unchanged — adr-07 machine-half
+  footing matches adr-06: tsx-unloadable DOM face, no fixture rides, zero-edit green); Muninn `npm run
+  fixtures` 30 × GREEN exit 0 (docs pass only, no chain edit); `git diff --stat` shows `src/` touched in
+  Huginn only.
+- **Still owed:** the re-anchored copyability observables (selection across both roles' bubbles, NO `Copy`
+  button anywhere — affordance present = defect) and the REAL-vault lexical face ride the NEXT merged smoke,
+  smoke vault only; commit/push gated to Dan's word; the JSON-answer-reformatting face stays PARKED until
+  after the successful smoke — its implementation is Dan's word owed, not this sweep's.

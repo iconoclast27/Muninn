@@ -58,16 +58,22 @@ Authored 2026-11-27, as the manifest seam landed; runs at the merged smoke.
    **Pass when:** the call is `vault__readNote`; the turn applies nothing, opens NO modal (read
    families stay ungated — D-1/D-4 law; the gated write set is policed by H-f42 at the manifest seam,
    its modal observables ride H3).
-4. **Copyability face** (dated conform 2026-11-30, Huginn `adr-06` Accepted — Dan's word "make the
-   chat text copyable so that I can paste it for you rather than paraphrasing"): ask a question whose
-   answer contains markdown (request "list the top-level folders as a bulleted list" works well).
-   **Pass when:** every message bubble, both roles, carries a `Copy` affordance; its result pastes the
-   model's MARKDOWN round-tripped — fences/lists/headings arrive as the model emitted them, not
-   flattened (adr-06 law 1: raw session text, not rendered DOM). A drag-select across a bubble also
-   works (law 2, selection named per surface). Then: paste one answer into a file and report whether
-   it round-trips **byte-for-byte** with the model's text (observational row, law 3's face: a refused
-   clipboard says so as a `Notice` naming the cause and the select-instead alternative, and the
-   transcript shows NO status line — the session's messages are the LLM's input).
+4. **Copyability face, RE-ANCHORED 2026-12-01 (Huginn `adr-07` Accepted — Dan's acts on the H1 report
+   row 4 "I didn't mean a copy button was necessary, I simply wanted the text throughout the chat to be
+   selectable and copyable" and "Remove the copy buttons, since they were not the intended functionality";
+   the row PASSED as written, the act revises the SHAPE — adr-06's affordance half retired via dated
+   addendum):** ask a question whose answer contains markdown (a bulleted list works well), then
+   **drag-select across the bubble with the cursor** and copy the selection (do the same on a user bubble —
+   both roles).
+   **Pass when:** the selection covers the displayed text and the copy reaches the report; NO `Copy`
+   button exists on any bubble (a bubble carrying a `Copy` affordance is now a DEFECT, not a pass).
+   **Honest expectation:** selection copies what is DISPLAYED — headings arrive as text without `#`,
+   fenced blocks arrive as their displayed content WITHOUT fence lines; never claim a byte-for-byte
+   markdown-source round trip from selection (adr-07 law 3 — the raw-text affordance half is retired,
+   the raw-source face is unruled). The chat transcript carries NO status line for this face (the
+   session's messages are the LLM's input), and selection mutates nothing (read-only, ungated).
+   Paste one selection into a file and report whether it reads as the displayed answer (observational
+   row — replaces the retired byte-for-byte row).
 
 ## H2 — Validator choke point (bad calls rejected honestly, turn keeps living)
 
@@ -360,7 +366,9 @@ adr-03 labels / adr-04 disclosure / adr-07+adr-05 cap-bite (pointers only here).
   trace faces); H8 authored 2026-11-28 as the `web__` carve-out LAW only — items 2–3 gated, see above;
   H9/H10 authored 2026-11-29 (adr-04 tool-skip leg, R5 runtime verify, Ledger §22); H11 authored 2026-11-29
   (R2/S4 smoke-task leg, Ledger §23); no other blocks.
-- Dated conforms: H1 carries the COPYABILITY face (Huginn adr-06, Accepted 2026-11-30); H10 re-authored
+- Dated conforms: H1 carries the COPYABILITY face — **re-anchored 2026-12-01 at Huginn `adr-07` (Accepted):
+  cursor selection is the function, the `Copy` affordance RETIRED** (adr-06's affordance half retired by
+  dated addendum; selection copies DISPLAYED text, no raw-markdown round-trip claim); H10 re-authored
   at the re-anchored lexical seam (docket R5's dated amendment — the untyped `search.query` seam measured
   DEAD); H6 carries the row-flag conforms (adr-03 hit face + 2026-11-29 row-side flag face, machine
   halves landed; row-flag SURFACE ruled two-step 2026-11-29 — listing verb owed first, Ledger §23);
