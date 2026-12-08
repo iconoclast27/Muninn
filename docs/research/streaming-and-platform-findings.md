@@ -45,6 +45,6 @@ Measured at the saved typings (silence IS the finding, `obsidian-verb-surface.md
 - **R7 (`stream:true` partial accumulation):** CLOSED by measurement for the accumulation face
   (usable incremental NDJSON); its GPU-timing half stays an UNMEASURED research gap with the
   failure-face receipt above (box contention), not a design blocker.
-- **R6 (mobile/desktop verb measurement):** half-closed by the typed/official split above; the
-  mobile-runtime face is not measurable from this box — honest remainder recorded, no design
-  depends on it (manifest + validator + gate bounds ride wherever the verbs ride).
+- **R6 (mobile/desktop verb measurement):** CLOSED 2026-12-08 by Dan's act making Huginn desktop-only
+  (`manifest.json` `isDesktopOnly: true`); the official-typings split was measured and no design
+  depended on mobile. Mobile-runtime face is off-table.
