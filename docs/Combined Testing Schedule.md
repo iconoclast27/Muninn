@@ -105,6 +105,8 @@ Authored 2026-11-27, as the gate seam landed. Machine halves: H-f44 V1–V9 (Hug
    **Pass when:** the turn PAUSES at an approval modal showing the diff BEFORE apply (D-4 gate law);
    approve → the change applies. A read turn (H1 item 3) never opened a modal — the ROUTER refuses
    non-mutation calls, so a wiring slip cannot quietly gate a read (machine half H-f44 V6).
+   **Re-tested / code-fixed 2026-12-08:** diff text color now falls back to `--text-normal` when theme
+   accent colors are unreadable (Huginn `styles.css`).
 2. **Two writes:** *"Update note A and note B with a new line each"*.
    **Pass when:** TWO modals, each carrying its own diff, one gate per write, in order (H-f33 re-anchor;
    machine half H-f44 V2).
@@ -120,12 +122,17 @@ Authored 2026-11-27, as the gate seam landed. Machine halves: H-f44 V1–V9 (Hug
 5. **Stop with modal open:** send a write, press STOP while the modal waits.
    **Pass when:** the modal closes immediately, nothing applies, and NOTHING is recorded as a decline —
    an interrupt is never a decision (machine half H-f44 V4, decision 'stopped', no toolError).
+   **Code-fixed 2026-12-08:** the abort signal is now polled between tool calls inside a single assistant
+   response, so a STOP also halts any queued calls in a multi-call turn (Huginn `turn.ts`, machine half
+   H-f45 V12).
 6. **Naming:** the modal names the call by the model-facing verb it will execute (committed recipeName
    slot — H-f44's disclosed choice).
 7. **NEVER mode** (ADR 01, Huginn root, Accepted 2026-11-27): set mode NEVER, then send a write.
    **Pass when:** no modal opens, nothing applies; any chat-visible complaint is the model's own doing,
    not apparatus law (machine half H-f44 V7 — decision 'declined' + toolError naming the auto-refuse
    and the mode, zero modal consults).
+   **Code-fixed 2026-12-08:** the tool-error now explicitly tells the model the refusal is final and not
+   to ask permission again (Huginn `gate.ts`).
 8. **YOLO mode:** set mode YOLO, send a write.
    **Pass when:** it applies WITHOUT a pause, and the tool-use notice says it was auto-approved, as far
    as the client UI can honestly show ("reasonable practicable" per the ruling; machine half H-f44 V8 —
@@ -140,7 +147,8 @@ Authored 2026-11-27, as the gate seam landed. Machine halves: H-f44 V1–V9 (Hug
 
 ## H4 — Client wiring: the turn anatomy end-to-end
 
-Authored 2026-11-27, as the client-wiring seam landed. Machine halves: H-f45 (Huginn root).
+Authored 2026-11-27, as the client-wiring seam landed. Machine halves: H-f45 (Huginn root);
+updated 2026-12-08 with H-f45 V12 for intra-round abort polling.
 Seam note (measured 2026-11-27): the shipped chain is `chat-view.ts → main.ts → chat.ts → turn.ts →
 gate/surface`, and both chat modules are NODE-SAFE: the obsidian face (`ObsidianApprovalGate`,
 `createVerbExecutors`, door executors, modal diff's `readCurrent`) is WIRED as options by `main.ts`,
@@ -166,10 +174,14 @@ at 17/17. An obsidian value-import in either chat module is a chain-break, not a
    try 3). Ask a question that keeps the model looping tools.
    **Pass when:** the turn stops at the client's round budget AND SAYS SO; nothing beyond the bound is
    attempted (machine half H-f45 V3).
+   **Code-fixed 2026-12-08:** the cap notice now states the budget explicitly and instructs the model
+   not to claim completion unless a tool result says so (Huginn `turn.ts`).
 4. **Stop mid-turn:** send a long multi-round turn, press STOP while it streams.
    **Pass when:** vault bytes unchanged, nothing from the aborted round executes (partial tool_calls
    discarded), the view presents the canceled state (H-f27 Scenario F re-anchored at the NEW streaming
    client; abort polling is the committed `client.ts:98-104` discipline; machine half H-f45 V4).
+   **Code-fixed 2026-12-08:** abort is polled between queued tool calls in the same round, so STOP now
+   halts the rest of the round (Huginn `turn.ts`, machine half H-f45 V12).
 5. **Call ids honest:** (observational across all turns) ids round-trip per the wire; a model-supplied
    missing id gets a loop-assigned unique one, never a collision (machine half H-f45 V2).
 6. **Modes ride the chat** (ADR 01): YOLO applies with the auto-approved notice visible; NEVER never
