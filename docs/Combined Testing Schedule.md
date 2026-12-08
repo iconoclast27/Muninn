@@ -373,5 +373,9 @@ adr-03 labels / adr-04 disclosure / adr-07+adr-05 cap-bite (pointers only here).
   DEAD); H6 carries the row-flag conforms (adr-03 hit face + 2026-11-29 row-side flag face, machine
   halves landed; row-flag SURFACE ruled two-step 2026-11-29 — listing verb owed first, Ledger §23);
   the chat door rides LIVE with the measured `notesLike` absent-branch defect (Huginn `surface.ts`/`main.ts`).
-- Open faces remain on the docket (`Muninn/docs/Tracked Issues.md`, rows R1–R12 — do not reopen from
+- Open faces remain on the docket (`Muninn/docs/Tracked Issues.md`, rows R1–R17 — do not reopen from
   memory; read the row).
+- 2026-12-08 (smoke-3 pass): this schedule carries NO ruling log — rulings ride their own seats
+  (ADRs + docket + Ledger §28). Ruled-but-unlanded faces get NO observables authored here: the legs
+  land first, then the rows re-earn at the new seams (pointers only: Huginn root `adr-08`…`adr-11`,
+  docket rows R13–R17).
