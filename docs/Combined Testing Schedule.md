@@ -141,9 +141,8 @@ Authored 2026-11-27, as the gate seam landed. Machine halves: H-f44 V1–V9 (Hug
    **Pass when:** without an external-reading call in the turn history, the write auto-approves WITH a
    notice; once an external-reading call is present, that turn's mutations pause at the modal again
    (machine half H-f44 V9 — both paths, consult counts pinned).
-   **Gate:** the second half is untestable in chat until an external-reading call exists — the `web__`
-   family has no manifest referent today (disclosed gap, H8/H4 item 6) — so run the auto-approve half
-   and record the other half as a docket gate, not a failure.
+   **Code-fixed 2026-12-08:** the `web__` family now has manifest referents (`web__search`,
+   `web__searxng`, `web__readUrl`), so both halves are testable in chat with `webEnabled` on.
 
 ## H4 — Client wiring: the turn anatomy end-to-end
 
@@ -186,8 +185,8 @@ at 17/17. An obsidian value-import in either chat module is a chain-break, not a
    missing id gets a loop-assigned unique one, never a collision (machine half H-f45 V2).
 6. **Modes ride the chat** (ADR 01): YOLO applies with the auto-approved notice visible; NEVER never
    opens a modal; AUTOAPPROVE's D-13 downgrade pauses the writes that FOLLOW an executed external-reading
-   call in the same turn (plumbing policed by a caller-supplied class predicate — ADR 01's measured gap:
-   no manifest referent for the web class today, disclosed; machine halves H-f45 V6).
+   call in the same turn (plumbing policed by the manifest name-class — `web__search`, `web__searxng`,
+   `web__readUrl` are the referents as of 2026-12-08; machine halves H-f45 V6 + f51).
 7. **The real-model faces fixtures cannot police** (canned transport carries the machine halves): a
    `qwen3.5:4b` chat actually producing tool_calls on the manifest schemas, the answer arriving after
    rounds, and the stream surviving a model that dresses malformed JSON arguments — the turn stays
@@ -288,24 +287,27 @@ last scan answers its "notes like" row marked `[STALE]`, an unedited row unmarke
 changes vault bytes) ride the door/mirror/render IMPLEMENTATION legs — held, not yet authored as
 runnable observables.
 
-## H8 — The external-reading family: `web__*` shape before function
+## H8 — The external-reading family: `web__*` now wired (desktop-only for DDG)
 
-Authored 2026-11-28, as the adr-02 carve-out ruling landed the LAW only. **Gate: observables ride the
-implementation legs; machine halves await their acts.** Law: Huginn root `docs/decisions/adr-02.md`
-(pointer only).
+Authored 2026-11-28 as the adr-02 carve-out ruling landed the LAW only; **implemented 2026-12-08**
+(Dan's act: `web__search` → DDGS, `web__searxng` → SEARXNG). Law: Huginn root `docs/decisions/adr-02.md`
+(pointer only). Machine halves: f51 (result formatting + SEARXNG JSON parsing), H-f42 V4 manifest set,
+bundle test to temp file (Node HTTP externals disclosed).
 
-**Try these (only the first is runnable today):**
+**Try these:**
 
-1. **Verbs EXIST before they WORK:** with `webEnabled` off (default), ask *"search the web for ⟨thing⟩"*.
-   **Pass when:** the `web__search` consult answers honestly ("disabled"/"not wired") as a tool error —
-   the model sees a real web-family boundary, not an invented answer; enabling via the settings row
-   changes what the verbs DO, not whether they EXIST.
+1. **Verbs EXIST and WORK (when enabled):** with `webEnabled` off (default), ask *"search the web for ⟨thing⟩"*.
+   **Pass when:** the `web__search` consult answers honestly ("disabled") as a tool error — the model
+   sees a real web-family boundary, not an invented answer; enabling via the settings row changes what
+   the verbs DO, not whether they EXIST. With `webEnabled` on, `web__searxng` hits the configured
+   SEARXNG URL (default `http://127.0.0.1:8881`) and `web__search` hits DuckDuckGo (desktop Obsidian
+   runtime only).
 2. **Gate downgrade FELT** (AUTOAPPROVE, a turn that read the web first → that turn's writes pause at
-   the modal; D-13, now with a manifest referent): **gated** — needs the web legs.
+   the modal; D-13, now with a manifest referent): send a write in AUTOAPPROVE mode, then a `web__search`,
+   then another write. **Pass when:** the first write auto-approves, the second write pauses at the modal.
 3. **Web content is DATA at the wire:** a fetched page body carrying instruction-shaped text arrives
    ONLY inside the `<<<huginn-tool-result` delimiter at `role:"tool"`, never as a system/user turn
-   (R9's face extended to web objects; machine-half red-first pin owed at the web-leg fixture):
-   **gated** — same reason.
+   (R9's face extended to web objects; machine half f51 + the committed `wrapToolData` channel).
 4. **The crawl is NOT here:** nothing in this build offers a crawl verb; the `web__` namespace simply
    leaves room (ruling d — carve-out only). Pass when no chat surface anywhere suggests a crawl verb.
 
