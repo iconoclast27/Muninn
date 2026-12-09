@@ -163,3 +163,7 @@ Each row: **Setup** → **Example** → **Pass when** (what you must observe at 
 | 11.3 | If a cap-bite scenario is reached (large result set), observe the answer. | The cap-bite header/disclosure is present and reflected in the answer; if not capped, no false disclosure appears. |
 
 **Machine halves:** none — observational efficacy rows only.
+
+VERB TESTING
+
+- Six new addressed palette/UI verbs: vault__openNote, vault__openTagPane, vault__openProperties, vault__openBacklinks, web__openViewer, web__saveViewerToVault.
