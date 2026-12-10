@@ -167,3 +167,21 @@ Each row: **Setup** → **Example** → **Pass when** (what you must observe at 
 VERB TESTING
 
 - Six new addressed palette/UI verbs: vault__openNote, vault__openTagPane, vault__openProperties, vault__openBacklinks, web__openViewer, web__saveViewerToVault.
+
+## H12 — Partial amends + line-granular diff (authored 2026-12-10, ADR 16 + ADR 17, leg pending)
+
+**Setup:** smoke vault only (`/home/danf/Documents/Test Vault`) — never Sync Vault. Work on one long
+note (a `Knowledge/…` harvest page, 900+ lines measured) so the fold is exercised.
+
+| # | Example | Pass when |
+|---|---|---|
+| 12.1 | Ask for a one-line fix inside a long note; the model calls `vault__amend` (heading mode). | The modal opens BEFORE any write and shows a **line-synced** diff: only the region's lines, unchanged runs collapsed as `… N unchanged lines …`, removed lines red text / added lines green text on the default column background. Nothing outside the region changed. |
+| 12.2 | Ask for an edit by line range (`fromLine`/`toLine`). | Same render as 12.1; the region shown is exactly the range plus 3 unchanged lines beside it. |
+| 12.3 | A heading that occurs twice, or one that does not exist. | **No modal opens.** The chat reports an honest reject (the real heading list, or the near-miss region with line numbers) and the model retries in the same turn. Nothing is half-written. |
+| 12.4 | An edit that would delete more than 30 lines. | Rejected before the modal, with the limit stated; a follow-up that names a smaller region is accepted. |
+| 12.5 | Ask the model to read one section of a long note. | It reads a **section** (heading or line window) with **line numbers**, up to 200 lines, and an honest continuation line when longer — no 8,000-character wall. |
+| 12.6 | The rename row still reads as before. | One entry: old path → new path, "body unchanged." stated (D-14 wording verbatim). |
+
+**Machine halves:** `H-f63` (aligner + row model + fold + fallback) and `H-f64` (resolver, span guard,
+validator teeth) — both red-first, chain 36 × GREEN exit 0 at the conform. Rows 12.1–12.6's render
+halves are DOM territory, smoke-only.
