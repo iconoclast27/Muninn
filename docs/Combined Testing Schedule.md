@@ -168,7 +168,7 @@ VERB TESTING
 
 - Six new addressed palette/UI verbs: vault__openNote, vault__openTagPane, vault__openProperties, vault__openBacklinks, web__openViewer, web__saveViewerToVault.
 
-## H12 — Partial amends + line-granular diff (authored 2026-12-10, ADR 16 + ADR 17, leg pending)
+## H12 — Partial amends + line-granular diff (authored 2026-12-10, ADR 16 + ADR 17; leg landed 2026-12-10, smoke owed)
 
 **Setup:** smoke vault only (`/home/danf/Documents/Test Vault`) — never Sync Vault. Work on one long
 note (a `Knowledge/…` harvest page, 900+ lines measured) so the fold is exercised.
@@ -183,5 +183,9 @@ note (a `Knowledge/…` harvest page, 900+ lines measured) so the fold is exerci
 | 12.6 | The rename row still reads as before. | One entry: old path → new path, "body unchanged." stated (D-14 wording verbatim). |
 
 **Machine halves:** `H-f63` (aligner + row model + fold + fallback) and `H-f64` (resolver, span guard,
-validator teeth) — both red-first, chain 36 × GREEN exit 0 at the conform. Rows 12.1–12.6's render
-halves are DOM territory, smoke-only.
+validator teeth) — both red-first, chain 36 × GREEN exit 0 at the conform. **Conform 2026-12-10 (re-measured at
+the Coder sweep):** the two reds reproduced verbatim against `git archive HEAD` (`SyntaxError: … does not provide
+an export named 'DIFF_FOLD_WINDOW'` exit 1; `ERR_MODULE_NOT_FOUND: … src/harness/amend.ts` exit 1), then typecheck
+exit 0 and 36 GREEN verdict lines exit 0; `H-f63` re-anchored at the fold-context teeth (3 unchanged lines on each
+side of a change, edge rows in order, no change row directly after a fold) and `H-f64` at the read-cap window teeth
+(a heading past the cap still resolves from its own line). Rows 12.1–12.6's render halves are DOM territory, smoke-only.
