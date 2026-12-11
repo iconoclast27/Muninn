@@ -38,7 +38,7 @@ flagged stale against cache change events — supports the door's honest-label d
   runtime, or expose lexical search via core's untyped surface with a written justification. Flagged,
   not assumed.
   - **Amended 2026-11-30 — the assumption above is MEASURED FALSE, and the seam is DEAD in the installed
-    build** (docket R5's dated closure in `docs/Tracked Issues.md` carries the ruling + the landing): in
+    build** (docket R5's dated closure in `docs/Docket - Muninn.md` carries the ruling + the landing): in
     `/usr/lib/obsidian/obsidian.asar` (obsidian 1.15.1) `app.search` is NEVER assigned, and core global
     search is a workspace-view **leaf** driven by an async DOM queue (`openGlobalSearch` →
     `ensureSideLeaf("search", …)`; `getGlobalSearchQuery` reads leaf state; the `registerCliHandler("search", …)`

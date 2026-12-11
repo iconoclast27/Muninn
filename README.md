@@ -24,8 +24,6 @@ post-restart release.
   the ratified dispositions for every file and fixture in both roots, the restart procedure. **The single
   home of the restart rulings.**
 - [`docs/decisions/index.md`](docs/decisions/index.md) — the law apparatus, reborn; new ADRs start here.
-- [`docs/Tracked Issues.md`](docs/Tracked%20Issues.md) — the docket, canonical for both projects (fresh
-  post-restart rows; Huginn keeps a pointer stub).
 - [`docs/Release Ritual -- Walkthrough.md`](docs/Release%20Ritual%20--%20Walkthrough.md) — release doctrine
   (conformed to the new lineage; Huginn keeps a pointer stub).
 - [`docs/Combined Testing Schedule.md`](docs/Combined%20Testing%20Schedule.md) — the living manual-smoke

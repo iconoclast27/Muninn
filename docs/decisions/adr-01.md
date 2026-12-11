@@ -110,7 +110,7 @@ stated separately.
 ## Conform (status lines and pointers — restatement is drift)
 
 - `docs/Design Report.md` §5: status line + pointer to this draft.
-- `docs/Tracked Issues.md` R8: dated conform, row stays GATED — closure is the ruling.
+- `docs/Docket - Muninn.md` R8: dated conform, row stays GATED — closure is the ruling.
 - `docs/Restart Ledger.md` §11: dated conform bullet below the R rows (deliberately not
   spliced into the ruling paragraphs — rulings stay verbatim and whole).
 - Huginn `docs/decisions/index.md`: pointer stub (shared doctrine, Muninn owns).
