@@ -143,3 +143,4 @@ docs/AGENTS/
 # OpenCode V2 local permission config — untracked by design; rules proposed by the
 # executor, Dan's word owed before this becomes tracked law.
 opencode.jsonc
+docs/testing report.md
