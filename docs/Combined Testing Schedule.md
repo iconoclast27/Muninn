@@ -189,3 +189,23 @@ an export named 'DIFF_FOLD_WINDOW'` exit 1; `ERR_MODULE_NOT_FOUND: … src/harne
 exit 0 and 36 GREEN verdict lines exit 0; `H-f63` re-anchored at the fold-context teeth (3 unchanged lines on each
 side of a change, edge rows in order, no change row directly after a fold) and `H-f64` at the read-cap window teeth
 (a heading past the cap still resolves from its own line). Rows 12.1–12.6's render halves are DOM territory, smoke-only.
+
+**Dated amendment 2026-12-11 (smoke ran against `0.1.0-test.28`): 4/6 — 12.1/12.2/12.5/12.6 PASS, 12.3/12.4 FAIL.**
+Machine teeth re-conformed at the committed tree (dup reject fires; no heading-mode modal; span guard unreachable past cap —
+tested note `Test Vault/Resource/Zettlr/…` measured: `## Examples` at 20/119, section spans 99/49). The FAILs are
+decomposed: model territory (passed the dup reject via manufactured ≤30-line windows anchored on the reject's line
+numbers; prose from memory; `write` fallback) + surface gap (rejects have no chat surface as rows 12.3/12.4 word them —
+`chat.ts:181/188` renders notices+answer only). **A re-run is owed** after the fix-face legs land: Huginn `adr-18` (read-before-amend
+tooth + reject-copy re-anchor + reject-surface) and `adr-19` (per-turn decline budget) — both **ACCEPTED 2026-12-11 (Dan's rulings: 18 enforcement A + surface B; 19 option A, K=2)**; legs
+land at the Inkling pass from the anchor ledger (`Huginn/docs/AGENTS/Inkling Tasks — amend teeth 2026-12-11.md`),
+H12 re-run owed after the landing; the modal-flood face (R36) gains a row only at the re-run conform.
+
+**Dated amendment 2026-12-11 (landing conform, both legs LANDED in the Huginn tree):** machine halves re-measured on the
+landed tree — `npm run typecheck` exit 0, `npm run fixtures` 38 × GREEN exit 0 (entries measured off `Huginn/package.json:11`),
+and BOTH new reds reproduced against `git archive HEAD` of the pre-leg commit `24f548c`: `f65` exit 1 (`VERDICT: RED — 8 failure(s)`
+— `V1 tooth fires — ["applied"]`, `V1 gate never consulted — consults=1`, `V1 nothing applied — applied=1`, notice sites `[]`),
+`f66` exit 1 (`VERDICT: RED — 3 failure(s)` — `V1 exactly two modals offered — consults=3`). H-f65/H-f66 own the read-before-amend
+and modal-flood machine halves at the loop seam; the shipped read-region computation (`Huginn/src/harness/surface.ts:137-171`)
+still has NO fixture referent (f65's `readRegion` is a scripted fake's) — that face is docket R38 / Huginn `adr-21` (Proposed),
+and the budget-counting drift (R37 / `adr-20`) is Proposed: **no H-f67 until Dan rules both**. A test release of the landed tree is
+owed before the H12 re-run (release line two-tier: test release gated by the machine line, owed TO the smoke).
