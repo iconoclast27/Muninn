@@ -206,7 +206,8 @@ and BOTH new reds reproduced against `git archive HEAD` of the pre-leg commit `2
 and modal-flood machine halves at the loop seam; the shipped read-region computation (`Huginn/src/harness/surface.ts:137-171`)
 still has NO fixture referent (f65's `readRegion` is a scripted fake's) — that face is docket R38 / Huginn `adr-21` (Proposed),
 and the budget-counting drift (R37 / `adr-20`) is Proposed: **no H-f67 until Dan rules both**. A test release of the landed tree is
-owed before the H12 re-run (release line two-tier: test release gated by the machine line, owed TO the smoke).
+owed before the H12 re-run (release line, dependency form per Restart Ledger §31, 2026-12-13: the machine
+line gates the test release; the smoke consumes it; the merged smoke gates promotion only).
 
 
 - Six new addressed palette/UI verbs: vault__openNote, vault__openTagPane, vault__openProperties, vault__openBacklinks, web__openViewer, web__saveViewerToVault.

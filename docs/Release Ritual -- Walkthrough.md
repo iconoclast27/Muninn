@@ -34,6 +34,12 @@ without the merged smoke passing).
 > smoke-passing gate rides promotion/CHANGELOG, not the smoke's own artifact. Pointer only — the ruling lives
 > at §25.
 
+> **Amendment 2026-12-13 (Restart Ledger §31 — dependency form, reading order corrected):** the §25 tier-①
+> wording above reads as smoke-before-release; the canonical form is: the machine line is the ONLY input
+> gate on a test release, smoke **consumes** the tagged release, the merged smoke gates promotion/CHANGELOG
+> ONLY, and the loop is build → test → refine → build again. "Owed TO the smoke" is retired wording. Pointer
+> only — the ruling lives at §31.
+
 ## Why a ritual exists at all
 
 Nothing downstream ever looks at my laptop. BRAT and Obsidian look at a **GitHub release** — a page on the internet with files attached to it. So "it works when I run it here" is worth exactly nothing. The only thing that counts is what's attached to a release on GitHub.
