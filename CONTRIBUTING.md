@@ -54,8 +54,7 @@ terminal output, not by a claim.
 
 `docs/Initial Design Report.md` is the canonical as-built description. `docs/decisions/` holds the ADRs,
 numbered from 1. **An ADR is never edited after acceptance** (ADR-6): a changed decision is a new ADR
-marking the old one Superseded. **The tracked-issues docket is `docs/Docket - Muninn.md` in the central `docs/` folder, canonical for door/shared doctrine (Huginn's docket lives at `docs/Docket - Huginn.md`)
-projects** (Muninn owns it; Huginn keeps a pointer stub) — raised findings stay on the docket until
+marking the old one Superseded. **The tracked-issues docket is central, one per repo: `~/Projects/docs/Docket - Muninn.md` (canonical for door/shared doctrine) and `~/Projects/docs/Docket - Huginn.md`; a repo's `docs/` keeps a pointer stub only** — raised findings stay on the docket until
 investigated, and the docket carries receipts and pointers, never copies of facts already committed.
 **A working document that outlives one task lives in the repo; nothing is kept twice for provenance,
 because stating a fact twice is a drift opportunity** (ADR-40).
