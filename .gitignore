@@ -145,3 +145,7 @@ docs/AGENTS/
 opencode.jsonc
 docs/testing report.md
 docs/Combined Testing Schedule.md
+
+# Smoke carriers (Dan's word 2026-12-26): repo-root test schedule/report pair — gitignored by design.
+Muninn Test Schedule.md
+Muninn Test Report.md
