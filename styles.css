@@ -12,21 +12,9 @@
     flex: 0 0 auto;
 }
 
-.muninn-search-mode-row {
-    display: flex;
-    gap: 0.5em;
-    margin-bottom: 0.5em;
-}
-
-.muninn-mode-button {
-    flex: 1 1 auto;
-    padding: 0.4em 0.6em;
-    cursor: pointer;
-}
-
-.muninn-mode-active {
+.muninn-search-label {
     font-weight: bold;
-    text-decoration: underline;
+    margin-bottom: 0.5em;
 }
 
 .muninn-search-input-row {
@@ -68,6 +56,12 @@
     padding: 0.5em;
     margin-bottom: 0.5em;
     border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* R11: one whitespace line after each entry to separate them. */
+.muninn-hit-spacer {
+    height: 1em;
+    line-height: 1em;
 }
 
 .muninn-hit-title {

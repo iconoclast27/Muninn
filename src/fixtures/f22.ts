@@ -4,7 +4,8 @@
 //
 // CONTRACT TEXT (sidebar UI):
 //   PASS requires:
-//     H1  createSearchHost forwards searchText to the API.
+//     H1  createSearchHost does not expose searchText (semantic-only sidebar
+//         per docket R11, Dan's word 2026-12-27: lexical is Huginn's).
 //     H2  createSearchHost forwards searchSemantic to the API.
 //     H3  createSearchHost does not expose forceReindex (reindex lives in
 //         settings, not the sidebar).
@@ -87,12 +88,11 @@ function fakeOpener(): { opener: FileOpener; opened: string[]; paths: Map<string
 async function main(): Promise<void> {
     console.log('[F22] search host mapping');
 
-    // H1
-    const textHits = [fakeHit('notes/a.md', 0)];
-    const api1 = fakeApi({ textResult: { hits: textHits, mode: 'bm25' } });
+    // H1 — re-anchored 2026-12-27 (docket R11): the sidebar answers semantic
+    // only; the host must NOT carry a searchText face even though the API does.
+    const api1 = fakeApi({}); // API still carries searchText — the mapping must drop it
     const host1 = createSearchHost(api1, fakeOpener().opener);
-    const h1 = host1.searchText('query');
-    check('H1 forwards searchText', h1 !== null && h1.hits.length === 1 && h1.mode === 'bm25', JSON.stringify(h1));
+    check('H1 host has no searchText face', !('searchText' in host1));
 
     // H2
     const semanticHits = [fakeHit('notes/b.md', 1)];
@@ -113,9 +113,11 @@ async function main(): Promise<void> {
     await host4.openFile('notes/missing.md');
     check('H5 ignores missing path', opener.opened.length === 1, `${opener.opened.length}`);
 
-    // H6 — frozen shape sanity
-    const h6 = host1.searchText('q');
-    check('H6 result has frozen Hit shape',
+    // H6 — frozen shape sanity on the surviving semantic lane (R11 re-anchor)
+    const api6 = fakeApi({ semanticResult: { hits: [fakeHit('notes/frozen.md', 3)], tie: null, capBite: false } });
+    const host6 = createSearchHost(api6, fakeOpener().opener);
+    const h6 = await host6.searchSemantic('q');
+    check('H6 semantic result has frozen Hit shape',
         h6 !== null && h6.hits[0]?.path !== undefined && typeof h6.hits[0]?.ord === 'number',
         JSON.stringify(h6?.hits[0]));
 

@@ -4,9 +4,10 @@
 //
 // CONTRACT TEXT (sidebar view state restore):
 //   PASS requires:
-//     V1  emptySearchState returns empty query, text mode, and no hits.
+//     V1  emptySearchState returns empty query, NO mode face (semantic-only
+//         sidebar per docket R11, Dan's word 2026-12-27), and no hits.
 //     V2  sanitizeSearchState rejects null, undefined, and primitive input.
-//     V3  sanitizeSearchState preserves a valid query and mode.
+//     V3  sanitizeSearchState preserves a valid query; no mode is restored.
 //     V4  sanitizeSearchState drops malformed hits and keeps valid ones.
 //     V5  sanitizeSearchState accepts a frozen Hit shape.
 //
@@ -36,7 +37,7 @@ function main(): void {
 
     const empty = emptySearchState();
     check('V1 empty query', empty.query === '');
-    check('V1 text mode', empty.mode === 'text');
+    check('V1 no mode face', !('mode' in empty)); // R11: semantic-only, no mode face
     check('V1 no hits', empty.hits.length === 0);
 
     check('V2 rejects null', sanitizeSearchState(null) === null);
@@ -46,9 +47,9 @@ function main(): void {
 
     const s3 = sanitizeSearchState({ query: 'guitar', mode: 'semantic' });
     check('V3 preserves query', s3?.query === 'guitar');
-    check('V3 preserves semantic mode', s3?.mode === 'semantic');
+    check('V3 restores no mode face', !('mode' in (s3 ?? {}))); // stale persisted mode is dropped
     const s3t = sanitizeSearchState({ query: 'machine', mode: 'text' });
-    check('V3 preserves text mode', s3t?.mode === 'text');
+    check('V3 stale text mode dropped', !('mode' in (s3t ?? {})));
 
     const s4 = sanitizeSearchState({
         query: 'test',
@@ -68,7 +69,7 @@ function main(): void {
         hits: [fakeHit('notes/intro.md', 2)],
     });
     check('V5 restores query', s5?.query === 'introduction');
-    check('V5 restores mode', s5?.mode === 'semantic');
+    check('V5 restores no mode face', !('mode' in (s5 ?? {})));
     check('V5 restores hit path', s5?.hits[0]?.path === 'notes/intro.md');
     check('V5 restores hit ord', s5?.hits[0]?.ord === 2);
 

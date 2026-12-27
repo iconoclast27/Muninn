@@ -8,7 +8,7 @@
 // =============================================================================
 
 import type { TFile, TAbstractFile } from 'obsidian';
-import type { MuninnApi, TextSearchResult, SemanticSearchResult } from '../api.ts';
+import type { MuninnApi, SemanticSearchResult } from '../api.ts';
 import type { MuninnSearchHost } from './search-view.ts';
 
 export interface FileOpener {
@@ -18,9 +18,6 @@ export interface FileOpener {
 
 export function createSearchHost(api: MuninnApi, opener: FileOpener): MuninnSearchHost {
     return {
-        searchText(query: string): TextSearchResult | null {
-            return api.searchText(query);
-        },
         async searchSemantic(text: string): Promise<SemanticSearchResult | null> {
             return api.searchSemantic(text);
         },

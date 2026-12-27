@@ -2,26 +2,25 @@
 // Muninn — Sidebar Search View
 // src/ui/search-view.ts
 //
-// Registers a leaf view for text and semantic search. The view is mostly
-// DOM-based so it runs in Obsidian's renderer with minimal dependencies.
+// Registers a leaf view for semantic search only (docket R11, Dan's word
+// 2026-12-27: Muninn answers semantic; lexical retrieval is Huginn's own
+// API). DOM-based so it runs in Obsidian's renderer with minimal dependencies.
 // It consumes the frozen MuninnApi from the plugin instance.
 // =============================================================================
 
 import { ItemView, type WorkspaceLeaf, type ViewStateResult, type TFile } from 'obsidian';
-import type { Hit, TextSearchResult, SemanticSearchResult } from '../api.ts';
+import type { Hit, SemanticSearchResult } from '../api.ts';
 import { emptySearchState, sanitizeSearchState, type MuninnSearchState } from './search-state.ts';
 
 export const MUNINN_VIEW_TYPE = 'muninn-search';
 
 export interface MuninnSearchHost {
-    searchText(query: string): TextSearchResult | null;
     searchSemantic(text: string): Promise<SemanticSearchResult | null>;
     openFile(path: string): Promise<void>;
 }
 
 interface ViewSearchState {
     query: string;
-    mode: 'text' | 'semantic';
     running: boolean;
     error: string | null;
     hits: Hit[];
@@ -32,8 +31,6 @@ export class MuninnSearchView extends ItemView {
     private state: ViewSearchState;
     private container: HTMLElement | null = null;
     private inputEl: HTMLInputElement | null = null;
-    private modeTextBtn: HTMLButtonElement | null = null;
-    private modeSemanticBtn: HTMLButtonElement | null = null;
     private statusEl: HTMLElement | null = null;
     private resultsEl: HTMLElement | null = null;
     private onStateChange?: (state: MuninnSearchState) => void;
@@ -44,7 +41,6 @@ export class MuninnSearchView extends ItemView {
         this.onStateChange = onStateChange;
         this.state = {
             query: '',
-            mode: 'text',
             running: false,
             error: null,
             hits: [],
@@ -75,7 +71,6 @@ export class MuninnSearchView extends ItemView {
     getState(): MuninnSearchState {
         return {
             query: this.state.query,
-            mode: this.state.mode,
             hits: this.state.hits,
         };
     }
@@ -84,7 +79,6 @@ export class MuninnSearchView extends ItemView {
         const sanitized = sanitizeSearchState(state);
         if (sanitized === null) return;
         this.state.query = sanitized.query;
-        this.state.mode = sanitized.mode;
         this.state.hits = sanitized.hits;
         this.state.error = null;
         this.state.running = false;
@@ -97,19 +91,11 @@ export class MuninnSearchView extends ItemView {
         this.container.empty();
 
         const header = this.container.createEl('div', { cls: 'muninn-search-header' });
-        const modeRow = header.createEl('div', { cls: 'muninn-search-mode-row' });
-
-        this.modeTextBtn = modeRow.createEl('button', {
-            cls: 'muninn-mode-button',
-            text: 'Text',
+        // R11: no Text/Semantic mode row — semantic-only, labeled above the blank.
+        header.createEl('div', {
+            cls: 'muninn-search-label',
+            text: 'Muninn Semantic Search',
         });
-        this.modeTextBtn.addEventListener('click', () => this.setMode('text'));
-
-        this.modeSemanticBtn = modeRow.createEl('button', {
-            cls: 'muninn-mode-button',
-            text: 'Semantic',
-        });
-        this.modeSemanticBtn.addEventListener('click', () => this.setMode('semantic'));
 
         const inputRow = header.createEl('div', { cls: 'muninn-search-input-row' });
         this.inputEl = inputRow.createEl('input', {
@@ -133,24 +119,8 @@ export class MuninnSearchView extends ItemView {
         if (this.inputEl) {
             this.inputEl.value = this.state.query;
         }
-        this.updateModeButtons();
         this.updateStatus();
         this.renderResults();
-    }
-
-    private setMode(mode: 'text' | 'semantic'): void {
-        this.state.mode = mode;
-        this.state.error = null;
-        this.updateModeButtons();
-        this.updateStatus();
-        this.notifyStateChange();
-    }
-
-    private updateModeButtons(): void {
-        if (!this.modeTextBtn || !this.modeSemanticBtn) return;
-        const activeCls = 'muninn-mode-active';
-        this.modeTextBtn.toggleClass(activeCls, this.state.mode === 'text');
-        this.modeSemanticBtn.toggleClass(activeCls, this.state.mode === 'semantic');
     }
 
     private updateStatus(): void {
@@ -186,22 +156,13 @@ export class MuninnSearchView extends ItemView {
         this.renderResults();
 
         try {
-            if (this.state.mode === 'text') {
-                const result = this.host.searchText(query);
-                if (result === null) {
-                    this.state.error = 'Text search failed (check console for reason).';
-                    this.state.hits = [];
-                } else {
-                    this.state.hits = result.hits.slice(0, 50);
-                }
+            // R11: semantic lane only — lexical is Huginn's own API.
+            const result = await this.host.searchSemantic(query);
+            if (result === null) {
+                this.state.error = 'Semantic search failed (check console for reason).';
+                this.state.hits = [];
             } else {
-                const result = await this.host.searchSemantic(query);
-                if (result === null) {
-                    this.state.error = 'Semantic search failed (check console for reason).';
-                    this.state.hits = [];
-                } else {
-                    this.state.hits = result.hits.slice(0, 50);
-                }
+                this.state.hits = result.hits.slice(0, 50);
             }
         } catch (e) {
             this.state.error = String(e);
@@ -243,6 +204,8 @@ export class MuninnSearchView extends ItemView {
             metaEl.setText(`${hit.path} • chunk ${hit.ord}`);
             const textEl = card.createEl('div', { cls: 'muninn-hit-text' });
             textEl.setText(hit.text.length > 240 ? hit.text.slice(0, 240) + '…' : hit.text);
+            // R11: one whitespace line after each entry to separate them.
+            this.resultsEl.createEl('div', { cls: 'muninn-hit-spacer', text: '\u00a0' });
         }
     }
 

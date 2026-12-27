@@ -8,14 +8,15 @@
 
 import type { Hit } from '../api.ts';
 
+// R11 (docket, Dan's word 2026-12-27): the sidebar answers semantic only —
+// lexical retrieval is Huginn's. The mode face is gone, not defaulted.
 export interface MuninnSearchState extends Record<string, unknown> {
     query: string;
-    mode: 'text' | 'semantic';
     hits: Hit[];
 }
 
 export function emptySearchState(): MuninnSearchState {
-    return { query: '', mode: 'text', hits: [] };
+    return { query: '', hits: [] };
 }
 
 function isHit(v: unknown): v is Hit {
@@ -33,10 +34,7 @@ export function sanitizeSearchState(raw: unknown): MuninnSearchState | null {
         out.query = r.query;
     }
 
-    if (r.mode === 'text' || r.mode === 'semantic') {
-        out.mode = r.mode;
-    }
-
+    // A stale persisted state may carry a mode key; it is dropped, never restored.
     if (Array.isArray(r.hits)) {
         out.hits = r.hits.filter(isHit);
     }
